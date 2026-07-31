@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreEkstrakurikulerRequest;
+use App\Models\Ekstrakurikuler;
+use App\Models\User;
+
+class EkstrakurikulerController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $ekskuls = Ekstrakurikuler::with('pembina')->get();
+        return view('admin.ekstrakurikuler.index', compact('ekskuls'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        $pembinas = User::where('role', 'pembina')->get();
+        return view('admin.ekstrakurikuler.create', compact('pembinas'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(StoreEkstrakurikulerRequest $request)
+    {
+        Ekstrakurikuler::create($request->validated());
+
+        return redirect()->route('admin.ekstrakurikuler.index')
+            ->with('success', 'Ekstrakurikuler berhasil ditambahkan.');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Ekstrakurikuler $ekstrakurikuler)
+    {
+        $ekstrakurikuler->load('pembina');
+        return view('admin.ekstrakurikuler.show', compact('ekstrakurikuler'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Ekstrakurikuler $ekstrakurikuler)
+    {
+        $pembinas = User::where('role', 'pembina')->get();
+        return view('admin.ekstrakurikuler.edit', compact('ekstrakurikuler', 'pembinas'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(StoreEkstrakurikulerRequest $request, Ekstrakurikuler $ekstrakurikuler)
+    {
+        $ekstrakurikuler->update($request->validated());
+
+        return redirect()->route('admin.ekstrakurikuler.index')
+            ->with('success', 'Ekstrakurikuler berhasil diperbarui.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Ekstrakurikuler $ekstrakurikuler)
+    {
+        $ekstrakurikuler->delete();
+
+        return redirect()->route('admin.ekstrakurikuler.index')
+            ->with('success', 'Ekstrakurikuler berhasil dihapus.');
+    }
+}
