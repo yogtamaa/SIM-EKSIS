@@ -1,232 +1,364 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight no-print">
-            {{ __('Portofolio Prestasi') }}
-        </h2>
-    </x-slot>
+@extends('layouts.admin')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg no-print-area">
-                <div class="p-6">
-                    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-                        <div>
-                            <h3 class="text-lg font-semibold text-gray-900">{{ $siswa->name }}</h3>
-                            <p class="mt-1 text-sm text-gray-600">{{ __('NIS:') }} {{ $siswa->nis }}</p>
-                        </div>
-                        <div class="text-sm text-gray-600 flex flex-col items-end gap-2">
-                            <div>{{ __('Prestasi tervalidasi:') }} <span class="font-semibold text-gray-900">{{ $portofolio->count() }}</span></div>
-                            @if (!$portofolio->isEmpty())
-                                <button onclick="window.print()" class="no-print inline-flex items-center px-3 py-1.5 bg-gray-800 text-white rounded-md text-xs font-semibold uppercase tracking-widest hover:bg-gray-700 transition">
-                                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
-                                    </svg>
-                                    Cetak Portofolio
-                                </button>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
+@section('title', 'Detail Portofolio - ' . $siswa->name)
+@section('topbar_title', 'E-Portofolio Siswa')
 
-            <!-- Print Section Header (Only visible in Print mode) -->
-            <div class="hidden print:block mb-6 border-b-2 border-gray-800 pb-4 text-center">
-                <h1 class="text-2xl font-bold uppercase tracking-wide">SIM-EKSIS</h1>
-                <h2 class="text-lg font-semibold uppercase tracking-wide text-gray-700">Laporan E-Portofolio Prestasi Siswa</h2>
-                <div class="mt-4 flex justify-between text-left text-sm max-w-xl mx-auto border p-4 rounded bg-gray-50">
-                    <div>
-                        <p><strong>Nama Siswa :</strong> {{ $siswa->name }}</p>
-                        <p><strong>NIS        :</strong> {{ $siswa->nis }}</p>
-                    </div>
-                    <div>
-                        <p><strong>Tanggal Cetak :</strong> {{ now()->translatedFormat('d F Y') }}</p>
-                        <p><strong>Total Prestasi:</strong> {{ $portofolio->count() }}</p>
-                    </div>
-                </div>
-            </div>
+@section('styles')
+<style>
+.no-print { display: block; }
+@media print {
+    .no-print, header, sidebar, .topbar, .btn-back, .btn-print, .no-print-area { display: none !important; }
+    body { background: #fff !important; color: #000 !important; font-family: Arial, sans-serif !important; }
+    .print-only { display: block !important; }
+    .table-card { border: none !important; box-shadow: none !important; }
+    .custom-table th, .custom-table td { border: 1px solid #cbd5e1 !important; padding: .6rem !important; font-size: .8rem !important; }
+}
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border border-gray-100" id="print-area">
-                <div class="p-6">
-                    @if ($portofolio->isEmpty())
-                        <p class="text-sm text-gray-500 no-print">{{ __('Siswa ini belum memiliki prestasi tervalidasi.') }}</p>
-                        <p class="text-sm text-gray-500 hidden print:block text-center">{{ __('Belum ada prestasi tervalidasi.') }}</p>
-                    @else
-                        <div class="overflow-x-auto">
-                            <table class="min-w-full divide-y divide-gray-200">
-                                <thead class="bg-gray-50">
-                                    <tr>
-                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">{{ __('Kategori') }}</th>
-                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">{{ __('Tingkat Lomba') }}</th>
-                                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">{{ __('Tahun') }}</th>
-                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">{{ __('Validator') }}</th>
-                                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider no-print">{{ __('Berkas') }}</th>
-                                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider no-print">{{ __('Aksi') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-gray-100 bg-white">
-                                    @foreach ($portofolio as $item)
-                                        @php
-                                            $extension = strtolower(pathinfo($item->file_path, PATHINFO_EXTENSION));
-                                            $isImage = in_array($extension, ['jpg', 'jpeg', 'png']);
-                                            $viewUrl = route('admin.sertifikat.view', $item);
-                                            $downloadUrl = route('admin.sertifikat.download', $item);
-                                        @endphp
-                                        <tr class="hover:bg-gray-50 transition-colors">
-                                            <td class="px-4 py-4 font-semibold text-gray-900">{{ $item->kategori }}</td>
-                                            <td class="px-4 py-4 text-sm text-gray-700">{{ $item->tingkat_lomba }}</td>
-                                            <td class="px-4 py-4 text-center text-sm text-gray-700">{{ $item->tahun }}</td>
-                                            <td class="px-4 py-4 text-sm text-gray-700">{{ $item->validator?->name ?: '-' }}</td>
-                                            <td class="px-4 py-4 text-center no-print">
-                                                <div class="flex items-center justify-center">
-                                                    @if ($isImage)
-                                                        <img src="{{ $viewUrl }}" 
-                                                             onclick="openPreviewModal('{{ $viewUrl }}', '{{ $downloadUrl }}', 'image')"
-                                                             class="h-10 w-10 object-cover rounded cursor-pointer border border-gray-200 hover:opacity-85 hover:scale-105 transition duration-150" 
-                                                             title="Klik untuk preview" />
-                                                    @else
-                                                        <div onclick="openPreviewModal('{{ $viewUrl }}', '{{ $downloadUrl }}', 'pdf')" 
-                                                             class="h-10 w-10 bg-rose-50 text-rose-600 rounded flex flex-col items-center justify-center text-[10px] font-bold cursor-pointer border border-rose-200 hover:bg-rose-100 transition duration-150" 
-                                                             title="Klik untuk preview PDF">
-                                                            <span>PDF</span>
-                                                            <svg class="w-3.5 h-3.5 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                                                            </svg>
-                                                        </div>
-                                                    @endif
-                                                </div>
-                                            </td>
-                                            <td class="px-4 py-4 text-center text-sm space-x-2 no-print">
-                                                <button type="button" 
-                                                        onclick="openPreviewModal('{{ $viewUrl }}', '{{ $downloadUrl }}', '{{ $isImage ? 'image' : 'pdf' }}')" 
-                                                        class="text-indigo-600 hover:text-indigo-900 font-semibold">
-                                                    {{ __('Preview') }}
-                                                </button>
-                                                <span class="text-gray-300">|</span>
-                                                <a href="{{ $downloadUrl }}" class="text-gray-600 hover:text-gray-900 font-semibold">
-                                                    {{ __('Unduh') }}
-                                                </a>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    @endif
-                </div>
-            </div>
+.pb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .55rem 1.1rem;
+    background: #fff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: .835rem;
+    font-weight: 600;
+    color: #475569;
+    text-decoration: none;
+    transition: all .15s;
+}
+.btn-back:hover { border-color: #cbd5e1; background: #f8fafc; color: #1e293b; }
+.btn-back svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-            <!-- Print Signature (Only visible in Print mode) -->
-            <div class="hidden print:block mt-16">
-                <div class="flex justify-between items-center text-sm px-12">
-                    <div>
-                        <!-- Left Placeholder -->
-                    </div>
-                    <div class="text-center">
-                        <p>Mengetahui,</p>
-                        <p class="text-gray-600 mt-1">Kepala Sekolah / Kesiswaan</p>
-                        <div class="h-20"></div>
-                        <p class="font-bold underline">{{ auth()->user()->name }}</p>
-                        <p class="text-xs text-gray-500">Validator SIM-EKSIS</p>
-                    </div>
-                </div>
-            </div>
+.btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .6rem 1.25rem;
+    background: linear-gradient(135deg, #0d3b5e, #1a6b8a);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: .835rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(13,59,94,.2);
+    transition: opacity .18s;
+    font-family: 'Inter', sans-serif;
+}
+.btn-print:hover { opacity: .9; }
+.btn-print svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Student Profile Card */
+.profile-card {
+    background: linear-gradient(135deg, #0d3b5e 0%, #0f4c75 60%, #1a6b8a 100%);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    box-shadow: 0 4px 14px rgba(13,59,94,.18);
+}
+.user-info { display: flex; align-items: center; gap: 1rem; }
+.user-avatar-lg {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255,255,255,.3);
+}
+.user-meta h3 { font-size: 1.25rem; font-weight: 800; margin: 0 0 .25rem; }
+.user-meta p { font-size: .83rem; color: rgba(255,255,255,.8); margin: 0; }
+
+.stat-pill {
+    background: rgba(255,255,255,.15);
+    padding: .75rem 1.25rem;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 130px;
+}
+.stat-pill-val { font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.stat-pill-lbl { font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; color: rgba(255,255,255,.75); margin-top: .2rem; }
+
+/* Table Card */
+.table-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    overflow: hidden;
+}
+.table-responsive { width: 100%; overflow-x: auto; }
+.custom-table { width: 100%; border-collapse: collapse; text-align: left; }
+.custom-table th {
+    background: #f8fafc;
+    padding: .9rem 1.25rem;
+    font-size: .72rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    border-bottom: 1px solid #e2e8f0;
+}
+.custom-table td {
+    padding: 1rem 1.25rem;
+    font-size: .85rem;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+.custom-table tr:last-child td { border-bottom: none; }
+.custom-table tr:hover td { background: #f8fafc; }
+
+.btn-act {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .4rem .8rem;
+    background: #fff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: .78rem;
+    font-weight: 600;
+    color: #0d3b5e;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .15s;
+}
+.btn-act:hover { border-color: #1a6b8a; color: #1a6b8a; background: #f0f9ff; }
+.btn-act svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.empty-state {
+    text-align: center;
+    padding: 3.5rem 1.5rem;
+    color: #94a3b8;
+}
+.empty-state svg { width: 50px; height: 50px; stroke: #cbd5e1; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; margin: 0 auto .75rem; display: block; }
+
+/* Modal Preview */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15,23,42,.65);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+.modal-card {
+    background: #fff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 900px;
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,.3);
+}
+.modal-head {
+    padding: 1rem 1.5rem;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.modal-head h4 { margin: 0; font-size: 1rem; font-weight: 700; color: #0b1f36; }
+.modal-close {
+    background: none; border: none; font-size: 1.25rem; color: #64748b; cursor: pointer; padding: .2rem .5rem; border-radius: 6px;
+}
+.modal-close:hover { background: #e2e8f0; color: #1e293b; }
+.modal-body { flex: 1; background: #0f172a; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 1rem; }
+.modal-foot { padding: .85rem 1.5rem; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: .75rem; }
+</style>
+@endsection
+
+@section('content')
+
+{{-- PRINT HEADER (Only visible in Print mode) --}}
+<div class="print-only" style="display:none;margin-bottom:1.5rem;text-align:center;border-bottom:2px solid #000;padding-bottom:1rem">
+    <h2 style="font-size:1.5rem;font-weight:bold;margin:0">SIM-EKSIS</h2>
+    <h3 style="font-size:1.1rem;margin:.25rem 0 .75rem">LAPORAN E-PORTOFOLIO PRESTASI SISWA</h3>
+    <table style="width:100%;max-width:600px;margin:0 auto;text-align:left;font-size:.85rem">
+        <tr>
+            <td><strong>Nama Siswa:</strong> {{ $siswa->name }}</td>
+            <td><strong>NIS:</strong> {{ $siswa->nis }}</td>
+        </tr>
+        <tr>
+            <td><strong>Email:</strong> {{ $siswa->email }}</td>
+            <td><strong>Tanggal Cetak:</strong> {{ now()->translatedFormat('d F Y') }}</td>
+        </tr>
+    </table>
+</div>
+
+{{-- TOPBAR BUTTONS --}}
+<div class="pb-head no-print">
+    <a href="{{ route('admin.portofolio.index') }}" class="btn-back">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Kembali ke Daftar Portofolio
+    </a>
+    @if(!$portofolio->isEmpty())
+        <button onclick="window.print()" class="btn-print">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Cetak Portofolio (PDF)
+        </button>
+    @endif
+</div>
+
+{{-- PROFILE BANNER --}}
+<div class="profile-card no-print">
+    <div class="user-info">
+        <div class="user-avatar-lg">{{ strtoupper(substr($siswa->name, 0, 1)) }}</div>
+        <div class="user-meta">
+            <h3>{{ $siswa->name }}</h3>
+            <p>NIS: {{ $siswa->nis }} • {{ $siswa->email }}</p>
         </div>
     </div>
+    <div class="stat-pill">
+        <div class="stat-pill-val">{{ $portofolio->count() }}</div>
+        <div class="stat-pill-lbl">Prestasi Disetujui</div>
+    </div>
+</div>
 
-    <!-- Reusable Preview Modal -->
-    <div id="preview-modal" class="fixed inset-0 z-50 hidden no-print" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <div class="flex items-center justify-center min-h-screen p-4 text-center">
-            <!-- Background overlay -->
-            <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" onclick="closePreviewModal()"></div>
-            
-            <div class="relative bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all flex flex-col" style="width: 90vw; height: 85vh; max-width: none;">
-                <div class="bg-gray-50 px-4 py-3 border-b flex justify-between items-center flex-none">
-                    <h3 class="text-lg font-semibold text-gray-900" id="modal-title">Preview Berkas Sertifikat</h3>
-                    <button type="button" class="text-gray-400 hover:text-gray-500 focus:outline-none" onclick="closePreviewModal()">
-                        <span class="sr-only">Tutup</span>
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                </div>
-                <div class="p-2 bg-gray-100 flex justify-center items-center flex-1 min-h-0 overflow-hidden" id="modal-body-content" style="flex: 1 1 auto; min-height: 0; overflow: hidden;">
-                    <!-- Dynamic iframe / img content will be loaded here -->
-                </div>
-                <div class="bg-gray-50 px-4 py-3 border-t flex justify-end gap-3 flex-none">
-                    <a id="modal-download-btn" href="#" class="inline-flex justify-center px-4 py-2 text-sm font-semibold text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700 transition">
-                        Unduh Berkas
-                    </a>
-                    <button type="button" class="inline-flex justify-center px-4 py-2 text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 transition" onclick="closePreviewModal()">
-                        Tutup
-                    </button>
-                </div>
-            </div>
+{{-- TABLE CARD --}}
+<div class="table-card">
+    @if($portofolio->isEmpty())
+        <div class="empty-state no-print">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <div style="font-weight:700;color:#64748b;margin-bottom:.2rem">Belum Ada Prestasi Tervalidasi</div>
+            <div style="font-size:.82rem">Siswa ini belum memiliki sertifikat prestasi yang disetujui oleh Kesiswaan.</div>
+        </div>
+    @else
+        <div class="table-responsive">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Kategori / Lomba</th>
+                        <th>Tingkat Lomba</th>
+                        <th style="text-align:center">Tahun</th>
+                        <th>Validator</th>
+                        <th style="text-align:center" class="no-print">Berkas &amp; Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($portofolio as $item)
+                        @php
+                            $ext = strtolower(pathinfo($item->file_path, PATHINFO_EXTENSION));
+                            $isImg = in_array($ext, ['jpg','jpeg','png']);
+                            $viewUrl = route('admin.sertifikat.view', $item);
+                            $downloadUrl = route('admin.sertifikat.download', $item);
+                        @endphp
+                        <tr>
+                            <td>
+                                <div style="font-weight:700;color:#0b1f36;font-size:.88rem">{{ $item->kategori }}</div>
+                            </td>
+                            <td>
+                                <span style="font-weight:600;color:#334155">{{ $item->tingkat_lomba }}</span>
+                            </td>
+                            <td style="text-align:center;font-weight:600;color:#64748b">
+                                {{ $item->tahun }}
+                            </td>
+                            <td>
+                                <span style="font-size:.82rem;color:#475569;font-weight:500">
+                                    ✓ {{ $item->validator->name ?? 'Kesiswaan' }}
+                                </span>
+                            </td>
+                            <td style="text-align:center" class="no-print">
+                                <div style="display:flex;align-items:center;justify-content:center;gap:.4rem">
+                                    <button type="button" class="btn-act" onclick="previewFile('{{ $viewUrl }}', '{{ $downloadUrl }}', '{{ $isImg ? 'img' : 'pdf' }}')">
+                                        <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                        Preview
+                                    </button>
+                                    <a href="{{ $downloadUrl }}" class="btn-act">
+                                        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                        Unduh
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
+</div>
+
+{{-- PRINT SIGNATURE (Only in Print Mode) --}}
+<div class="print-only" style="display:none;margin-top:3rem">
+    <div style="display:flex;justify-content:flex-end;text-align:center">
+        <div>
+            <p style="margin:0">Mengetahui,</p>
+            <p style="margin:.25rem 0 4rem;font-weight:bold">Kepala Sekolah / Kesiswaan</p>
+            <p style="margin:0;font-weight:bold;text-decoration:underline">{{ auth()->user()->name }}</p>
+            <p style="margin:.2rem 0 0;font-size:.78rem;color:#64748b">Validator SIM-EKSIS</p>
         </div>
     </div>
+</div>
 
-    <!-- Styles and Scripts for Printing & Preview -->
-    <style>
-        @media print {
-            body {
-                background-color: white !important;
-                color: black !important;
-            }
-            .no-print, nav, header, button, .no-print-area {
-                display: none !important;
-            }
-            .py-12 {
-                padding-top: 0 !important;
-                padding-bottom: 0 !important;
-            }
-            .max-w-7xl {
-                max-width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            .shadow-sm, .border-gray-100 {
-                box-shadow: none !important;
-                border: none !important;
-            }
-            .sm\:rounded-lg {
-                border-radius: 0 !important;
-            }
-            table {
-                width: 100% !important;
-                border-collapse: collapse !important;
-            }
-            th, td {
-                border: 1px solid #ccc !important;
-                padding: 10px !important;
-            }
-        }
-    </style>
+{{-- MODAL PREVIEW --}}
+<div id="pv-modal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h4>Preview Berkas Sertifikat</h4>
+            <button class="modal-close" onclick="closePvModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="pv-content">
+            {{-- Dynamic content --}}
+        </div>
+        <div class="modal-foot">
+            <a id="pv-dl-btn" href="#" class="btn-print" style="text-decoration:none">Unduh Berkas</a>
+            <button type="button" class="btn-back" onclick="closePvModal()">Tutup</button>
+        </div>
+    </div>
+</div>
 
-    <script>
-        function openPreviewModal(url, downloadUrl, type) {
-            const modal = document.getElementById('preview-modal');
-            const bodyContent = document.getElementById('modal-body-content');
-            const downloadBtn = document.getElementById('modal-download-btn');
+@endsection
 
-            downloadBtn.href = downloadUrl;
-            bodyContent.innerHTML = '<div class="text-sm text-gray-500">Memuat berkas...</div>';
+@section('scripts')
+<script>
+function previewFile(viewUrl, downloadUrl, type) {
+    const modal = document.getElementById('pv-modal');
+    const content = document.getElementById('pv-content');
+    const dlBtn = document.getElementById('pv-dl-btn');
 
-            if (type === 'pdf') {
-                bodyContent.innerHTML = `<iframe src="${url}" class="rounded border bg-white" style="width: 100%; height: 100%;" frameborder="0"></iframe>`;
-            } else {
-                bodyContent.innerHTML = `<img src="${url}" class="max-w-full max-h-full object-contain rounded shadow" style="max-width: 100%; max-height: 100%;" alt="Preview Sertifikat" />`;
-            }
+    dlBtn.href = downloadUrl;
+    content.innerHTML = '<span style="color:#94a3b8;font-size:.85rem">Memuat berkas...</span>';
 
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
+    if (type === 'pdf') {
+        content.innerHTML = `<iframe src="${viewUrl}" style="width:100%;height:100%;border:none;border-radius:8px;background:#fff"></iframe>`;
+    } else {
+        content.innerHTML = `<img src="${viewUrl}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:8px" alt="Sertifikat">`;
+    }
 
-        function closePreviewModal() {
-            const modal = document.getElementById('preview-modal');
-            const bodyContent = document.getElementById('modal-body-content');
-            bodyContent.innerHTML = '';
-            modal.classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-    </script>
-</x-app-layout>
+    modal.style.display = 'flex';
+}
+
+function closePvModal() {
+    const modal = document.getElementById('pv-modal');
+    const content = document.getElementById('pv-content');
+    content.innerHTML = '';
+    modal.style.display = 'none';
+}
+</script>
+@endsection

@@ -11,12 +11,20 @@ class PortofolioController extends Controller
 {
     public function index(): View
     {
-        $siswa = User::query()
+        $query = User::query()
             ->where('role', 'siswa')
             ->whereHas('sertifikat', fn ($query) => $query->where('status', Sertifikat::STATUS_DISETUJUI))
-            ->withCount(['sertifikat as jumlah_prestasi_tervalidasi' => fn ($query) => $query->where('status', Sertifikat::STATUS_DISETUJUI)])
-            ->orderBy('name')
-            ->get();
+            ->withCount(['sertifikat as jumlah_prestasi_tervalidasi' => fn ($query) => $query->where('status', Sertifikat::STATUS_DISETUJUI)]);
+
+        if ($search = request('q')) {
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('nis', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        $siswa = $query->orderBy('name')->get();
 
         return view('admin.portofolio.index', compact('siswa'));
     }

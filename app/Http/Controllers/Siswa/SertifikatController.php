@@ -15,13 +15,14 @@ class SertifikatController extends Controller
 {
     public function index(Request $request): View
     {
-        $sertifikat = $request->user()->sertifikat()
+        $allSertifikat = $request->user()->sertifikat()
             ->with('validator')
             ->orderByRaw("CASE status WHEN 'pending' THEN 0 WHEN 'ditolak' THEN 1 ELSE 2 END")
             ->orderByDesc('tahun')
             ->get();
 
-        $portofolio = $sertifikat->where('status', Sertifikat::STATUS_DISETUJUI)->values();
+        $portofolio = $allSertifikat->where('status', Sertifikat::STATUS_DISETUJUI)->values();
+        $sertifikat  = $allSertifikat->where('status', '!=', Sertifikat::STATUS_DISETUJUI)->values();
 
         return view('siswa.sertifikat.index', compact('sertifikat', 'portofolio'));
     }

@@ -1,80 +1,152 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Tambah Ekstrakurikuler') }}
-        </h2>
-    </x-slot>
+@extends('layouts.admin')
 
-    <div class="py-12">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm rounded-2xl border border-gray-100">
-                <div class="p-8">
-                    <form method="POST" action="{{ route('admin.ekstrakurikuler.store') }}" class="space-y-6">
-                        @csrf
+@section('title', 'Tambah Ekstrakurikuler')
+@section('topbar_title', 'Tambah Ekstrakurikuler Baru')
 
-                        <!-- Nama Ekskul -->
-                        <div>
-                            <x-input-label for="nama" :value="__('Nama Ekstrakurikuler')" />
-                            <x-text-input id="nama" class="block mt-1 w-full" type="text" name="nama" :value="old('nama')" required autofocus placeholder="Masukkan nama ekskul (misal: Pramuka, Futsal)" />
-                            <x-input-error :messages="$errors->get('nama')" class="mt-2" />
-                        </div>
+@section('styles')
+<style>
+.form-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    padding: 2rem;
+    max-width: 680px;
+    margin: 0 auto;
+}
+.form-card-head {
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+.form-card-head h2 { font-size: 1.25rem; font-weight: 800; color: #0b1f36; margin: 0 0 .25rem; }
+.form-card-head p { font-size: .835rem; color: #64748b; margin: 0; }
 
-                        <!-- Deskripsi -->
-                        <div>
-                            <x-input-label for="deskripsi" :value="__('Deskripsi')" />
-                            <textarea id="deskripsi" name="deskripsi" rows="4" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" placeholder="Masukkan deskripsi singkat tentang kegiatan ekskul...">{{ old('deskripsi') }}</textarea>
-                            <x-input-error :messages="$errors->get('deskripsi')" class="mt-2" />
-                        </div>
+.form-group { margin-bottom: 1.25rem; }
+.form-label { display: block; font-size: .82rem; font-weight: 700; color: #334155; margin-bottom: .4rem; }
+.form-select, .form-input, .form-textarea {
+    width: 100%;
+    padding: .65rem .95rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: .85rem;
+    font-family: 'Inter', sans-serif;
+    color: #1e293b;
+    background: #fff;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+.form-select:focus, .form-input:focus, .form-textarea:focus {
+    border-color: #1a6b8a;
+    box-shadow: 0 0 0 3px rgba(26,107,138,.1);
+}
+.form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
 
-                        <!-- Pembina -->
-                        <div>
-                            <x-input-label for="pembina_id" :value="__('Pembina Ekskul')" />
-                            <select id="pembina_id" name="pembina_id" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                                <option value="">{{ __('-- Pilih Pembina --') }}</option>
-                                @foreach($pembinas as $pembina)
-                                    <option value="{{ $pembina->id }}" {{ old('pembina_id') == $pembina->id ? 'selected' : '' }}>
-                                        {{ $pembina->name }} ({{ $pembina->email }})
-                                    </option>
-                                @endforeach
-                            </select>
-                            <x-input-error :messages="$errors->get('pembina_id')" class="mt-2" />
-                        </div>
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: .75rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 1.5rem;
+}
+.btn-cancel {
+    padding: .6rem 1.2rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: .835rem;
+    font-weight: 600;
+    color: #64748b;
+    background: #fff;
+    text-decoration: none;
+    transition: all .15s;
+}
+.btn-cancel:hover { border-color: #cbd5e1; color: #334155; background: #f8fafc; }
+.btn-submit {
+    padding: .6rem 1.35rem;
+    background: linear-gradient(135deg, #0d3b5e, #1a6b8a);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: .835rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .2s;
+    font-family: 'Inter', sans-serif;
+}
+.btn-submit:hover { opacity: .9; }
 
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <!-- Jadwal -->
-                            <div>
-                                <x-input-label for="jadwal" :value="__('Jadwal')" />
-                                <x-text-input id="jadwal" class="block mt-1 w-full" type="text" name="jadwal" :value="old('jadwal')" required placeholder="Contoh: Jumat, 14:00" />
-                                <x-input-error :messages="$errors->get('jadwal')" class="mt-2" />
-                            </div>
+.alert-danger {
+    padding: .85rem 1.25rem;
+    border-radius: 10px;
+    font-size: .835rem;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    margin-bottom: 1.25rem;
+}
+@media(max-width:640px){.form-grid-3{grid-template-columns:1fr}}
+</style>
+@endsection
 
-                            <!-- Lokasi -->
-                            <div>
-                                <x-input-label for="lokasi" :value="__('Lokasi')" />
-                                <x-text-input id="lokasi" class="block mt-1 w-full" type="text" name="lokasi" :value="old('lokasi')" required placeholder="Contoh: Lapangan Utama" />
-                                <x-input-error :messages="$errors->get('lokasi')" class="mt-2" />
-                            </div>
+@section('content')
+<div class="form-card">
+    <div class="form-card-head">
+        <h2>Tambah Ekstrakurikuler Baru</h2>
+        <p>Isi formulir untuk menambahkan kegiatan ekstrakurikuler baru di SIM-EKSIS.</p>
+    </div>
 
-                            <!-- Kuota -->
-                            <div>
-                                <x-input-label for="kuota" :value="__('Kuota Anggota')" />
-                                <x-text-input id="kuota" class="block mt-1 w-full" type="number" name="kuota" :value="old('kuota')" required min="1" placeholder="Maks. anggota" />
-                                <x-input-error :messages="$errors->get('kuota')" class="mt-2" />
-                            </div>
-                        </div>
+    @if($errors->any())
+        <div class="alert-danger">
+            @foreach($errors->all() as $e) <div>• {{ $e }}</div> @endforeach
+        </div>
+    @endif
 
-                        <!-- Actions -->
-                        <div class="flex items-center justify-end space-x-3 pt-6 border-t border-gray-100">
-                            <a href="{{ route('admin.ekstrakurikuler.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                                {{ __('Batal') }}
-                            </a>
-                            <x-primary-button>
-                                {{ __('Simpan') }}
-                            </x-primary-button>
-                        </div>
-                    </form>
-                </div>
+    <form method="POST" action="{{ route('admin.ekstrakurikuler.store') }}">
+        @csrf
+
+        <div class="form-group">
+            <label class="form-label" for="nama">Nama Ekstrakurikuler <span style="color:#ef4444">*</span></label>
+            <input id="nama" type="text" name="nama" class="form-input" placeholder="Contoh: Pramuka, Futsal, Basket, Paskibra" value="{{ old('nama') }}" required autofocus>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="deskripsi">Deskripsi Kegiatan</label>
+            <textarea id="deskripsi" name="deskripsi" rows="3" class="form-textarea" placeholder="Jelaskan secara singkat mengenai deskripsi dan tujuan ekstrakurikuler ini...">{{ old('deskripsi') }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="pembina_id">Pembina Ekstrakurikuler <span style="color:#ef4444">*</span></label>
+            <select id="pembina_id" name="pembina_id" class="form-select" required>
+                <option value="">-- Pilih Pembina --</option>
+                @foreach($pembinas as $pembina)
+                    <option value="{{ $pembina->id }}" {{ old('pembina_id') == $pembina->id ? 'selected' : '' }}>
+                        {{ $pembina->name }} ({{ $pembina->email }})
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="form-grid-3">
+            <div class="form-group">
+                <label class="form-label" for="jadwal">Jadwal Pelaksanaan <span style="color:#ef4444">*</span></label>
+                <input id="jadwal" type="text" name="jadwal" class="form-input" placeholder="Misal: Jumat, 15:30" value="{{ old('jadwal') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="lokasi">Lokasi Kegiatan <span style="color:#ef4444">*</span></label>
+                <input id="lokasi" type="text" name="lokasi" class="form-input" placeholder="Misal: Lapangan Utama" value="{{ old('lokasi') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="kuota">Kuota Anggota <span style="color:#ef4444">*</span></label>
+                <input id="kuota" type="number" min="1" name="kuota" class="form-input" placeholder="Misal: 30" value="{{ old('kuota', 30) }}" required>
             </div>
         </div>
-    </div>
-</x-app-layout>
+
+        <div class="form-actions">
+            <a href="{{ route('admin.ekstrakurikuler.index') }}" class="btn-cancel">Batal</a>
+            <button type="submit" class="btn-submit">Simpan Ekstrakurikuler</button>
+        </div>
+    </form>
+</div>
+@endsection

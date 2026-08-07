@@ -17,6 +17,7 @@ use App\Http\Controllers\Pembina\DashboardController as PembinaDashboardControll
 use App\Http\Controllers\Pembina\KegiatanController;
 use App\Http\Controllers\Pembina\NilaiAkhirController;
 use App\Http\Controllers\Pembina\PendaftaranEkskulController as PembinaPendaftaranEkskulController;
+use App\Http\Controllers\Pembina\SertifikatController as PembinaSertifikatController;
 use App\Http\Controllers\Sekretaris\AbsensiScanController;
 use App\Http\Controllers\Siswa\PendaftaranEkskulController as SiswaPendaftaranEkskulController;
 use App\Http\Controllers\Siswa\PortofolioController as SiswaPortofolioController;
@@ -77,6 +78,9 @@ Route::middleware(['auth', 'force_password_change'])->group(function () {
         Route::post('/nilai-akhir', [NilaiAkhirController::class, 'store'])->name('pembina.nilai-akhir.store');
         Route::get('/nilai-akhir/export/pdf', [NilaiAkhirController::class, 'exportPdf'])->name('pembina.nilai-akhir.export.pdf');
         Route::get('/nilai-akhir/export/excel', [NilaiAkhirController::class, 'exportExcel'])->name('pembina.nilai-akhir.export.excel');
+        Route::get('/sertifikat', [PembinaSertifikatController::class, 'index'])->name('pembina.sertifikat.index');
+        Route::get('/sertifikat/{sertifikat}/view', [PembinaSertifikatController::class, 'view'])->name('pembina.sertifikat.view');
+        Route::get('/sertifikat/{sertifikat}/download', [PembinaSertifikatController::class, 'download'])->name('pembina.sertifikat.download');
     });
 
     // Sekretaris Routes

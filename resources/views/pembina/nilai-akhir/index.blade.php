@@ -142,4 +142,191 @@
             @endif
         </div>
     </div>
+<<<<<<< Updated upstream
 </x-app-layout>
+=======
+
+@elseif($selectedEkskul && $laporan->isEmpty())
+    <div class="empty-wrap">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <h3>Belum Ada Anggota Aktif</h3>
+        <p>Belum ada siswa aktif di {{ $selectedEkskul->nama }} untuk periode ini.</p>
+    </div>
+
+@elseif($selectedEkskul)
+    <form method="POST" action="{{ route('pembina.nilai-akhir.store') }}" id="nilai-form">
+        @csrf
+        <input type="hidden" name="ekskul_id" value="{{ $selectedEkskul->id }}">
+        <input type="hidden" name="periode" value="{{ $periode }}">
+
+        <div class="main-card">
+            <div class="tbl-wrap">
+                <table class="ntbl">
+                    <thead>
+                        <tr>
+                            <th class="center" style="padding-left:1.25rem">No.</th>
+                            <th>Nama Siswa</th>
+                            <th class="center">Kehadiran (%)</th>
+                            <th class="center">Sikap (1-100)</th>
+                            <th class="center">Keterampilan (1-100)</th>
+                            <th class="center">Nilai Akhir</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @php
+                            $avPalette = [
+                                '#0369a1','#7c3aed','#059669','#db2777','#d97706',
+                                '#be185d','#0891b2','#65a30d','#dc2626','#9333ea',
+                            ];
+                        @endphp
+                        @foreach($laporan as $i => $item)
+                        @php
+                            $ci  = $i % count($avPalette);
+                            $words = explode(' ', trim($item['siswa']->name));
+                            $ini = count($words) >= 2
+                                ? strtoupper(substr($words[0],0,1).substr($words[1],0,1))
+                                : strtoupper(substr($item['siswa']->name,0,2));
+                            $na = $item['nilai_akhir'];
+                            if($na >= 90)      $naClass = 'na-a';
+                            elseif($na >= 80)  $naClass = 'na-b';
+                            elseif($na >= 70)  $naClass = 'na-c';
+                            elseif($na > 0)    $naClass = 'na-d';
+                            else               $naClass = 'na-empty';
+                            $kehadiran = $item['total_kegiatan'] > 0
+                                ? round(($item['jumlah_hadir'] / $item['total_kegiatan']) * 100)
+                                : 0;
+                        @endphp
+                        <tr>
+                            <td class="no-cell" style="padding-left:1.25rem">
+                                {{ str_pad($i+1, 2, '0', STR_PAD_LEFT) }}
+                            </td>
+                            <td>
+                                <div style="display:flex;align-items:center;gap:.75rem">
+                                    <div class="av" style="background:{{ $avPalette[$ci] }}">{{ $ini }}</div>
+                                    <div>
+                                        <div class="s-name">{{ $item['siswa']->name }}</div>
+                                        <div class="s-nis">NISN: {{ $item['siswa']->nis ?? '—' }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="score-cell">
+                                <span class="score-val {{ $kehadiran === 0 ? 'empty' : '' }}">
+                                    {{ $kehadiran ?: 0 }}
+                                </span>
+                            </td>
+                            <td class="score-cell">
+                                {{-- Sikap = nilai_kehadiran dari service --}}
+                                <span class="score-val {{ $item['nilai_kehadiran'] == 0 ? 'empty' : '' }}">
+                                    {{ $item['nilai_kehadiran'] > 0 ? round($item['nilai_kehadiran']) : 0 }}
+                                </span>
+                            </td>
+                            <td class="score-cell">
+                                {{-- Keterampilan = nilai_prestasi (editable) --}}
+                                <input class="score-inp"
+                                       type="number"
+                                       name="nilai_prestasi[{{ $item['anggota']->id }}]"
+                                       min="0" max="100" step="1"
+                                       value="{{ old('nilai_prestasi.'.$item['anggota']->id, round($item['nilai_prestasi'])) }}"
+                                       oninput="hitungNilai(this)">
+                            </td>
+                            <td>
+                                @if($na > 0)
+                                    <div class="na-val {{ $naClass }}">{{ round($na) }}</div>
+                                @else
+                                    <div class="na-val na-empty">—</div>
+                                @endif
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            {{-- FOOTER --}}
+            <div class="tbl-foot">
+                <div class="legend">
+                    <div class="legend-item"><span class="leg-dot" style="background:#0eb8c8"></span> A: ≥ 90</div>
+                    <div class="legend-item"><span class="leg-dot" style="background:#22c55e"></span> B: 80–89</div>
+                    <div class="legend-item"><span class="leg-dot" style="background:#f59e0b"></span> C: 70–79</div>
+                    <div class="legend-item"><span class="leg-dot" style="background:#ef4444"></span> D: &lt; 70</div>
+                </div>
+                <div class="foot-btns">
+                    <button type="submit" name="action" value="draft" class="btn-draft">Simpan Draft</button>
+                    <button type="submit" name="action" value="kirim" class="btn-kirim">
+                        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        Kirim ke Kesiswaan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+@endif
+
+{{-- INFO CARDS --}}
+<div class="info-grid">
+    <div class="info-card">
+        <div class="info-ico" style="background:#e0f7fa;color:#0097a7">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="info-title">Petunjuk Pengisian</div>
+        <div class="info-text">
+            Nilai akhir dihitung otomatis berdasarkan rata-rata nilai sikap (40%) dan nilai keterampilan (60%).
+            Pastikan kehadiran siswa memenuhi syarat minimum 75%.
+        </div>
+    </div>
+    <div class="info-card">
+        <div class="info-ico" style="background:#e0f7fa;color:#0097a7">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="info-title">Batas Pengisian</div>
+        <div class="info-text">
+            Pengisian nilai akhir paling lambat dilakukan pada tanggal
+            <strong>15 Desember {{ date('Y') }}</strong>.
+            Perubahan setelah dikirim memerlukan persetujuan admin.
+        </div>
+    </div>
+    <div class="info-card dark">
+        <div class="info-ico" style="background:rgba(77,217,228,.15);color:#4dd9e4">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <div class="info-title white">Riwayat Prestasi</div>
+        <div class="info-text white">
+            Lihat prestasi siswa untuk menambah pertimbangan nilai sikap dan keaktifan.
+        </div>
+        <a href="{{ route('pembina.sertifikat.index') }}" class="btn-arsip">
+            Buka Arsip Prestasi
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+    </div>
+</div>
+
+@endsection
+
+@section('scripts')
+<script>
+// Live preview nilai akhir saat input keterampilan berubah
+// (kalkulasi sederhana: nilai_akhir = (sikap*40 + keterampilan*60) / 100 )
+function hitungNilai(input) {
+    const row = input.closest('tr');
+    if (!row) return;
+    const sikapEl = row.querySelectorAll('td')[3];
+    const sikapTxt = sikapEl ? sikapEl.innerText.trim() : '0';
+    const sikap = parseFloat(sikapTxt) || 0;
+    const keterampilan = parseFloat(input.value) || 0;
+    const na = Math.round((sikap * 0.4) + (keterampilan * 0.6));
+    const naCell = row.querySelectorAll('td')[5];
+    if (!naCell) return;
+    let cls = 'na-empty';
+    let txt = '—';
+    if (keterampilan > 0 || sikap > 0) {
+        txt = na;
+        if (na >= 90) cls = 'na-a';
+        else if (na >= 80) cls = 'na-b';
+        else if (na >= 70) cls = 'na-c';
+        else cls = 'na-d';
+    }
+    naCell.innerHTML = `<div class="na-val ${cls}">${txt}</div>`;
+}
+</script>
+@endsection
+>>>>>>> Stashed changes

@@ -1,9 +1,16 @@
+<<<<<<< Updated upstream
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between gap-4">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ __('Notifikasi') }}
             </h2>
+=======
+@extends(
+    auth()->user()->isAdmin() ? 'layouts.admin' :
+    (auth()->user()->isPembina() ? 'layouts.pembina' : 'layouts.siswa')
+)
+>>>>>>> Stashed changes
 
             <form method="POST" action="{{ route('notifikasi.read-all') }}">
                 @csrf

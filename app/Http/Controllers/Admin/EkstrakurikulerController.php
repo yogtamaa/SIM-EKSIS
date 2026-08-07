@@ -14,8 +14,35 @@ class EkstrakurikulerController extends Controller
      */
     public function index()
     {
+<<<<<<< Updated upstream
         $ekskuls = Ekstrakurikuler::with('pembina')->get();
         return view('admin.ekstrakurikuler.index', compact('ekskuls'));
+=======
+        $query = Ekstrakurikuler::with('pembina')
+            ->withCount(['anggota' => fn($q) => $q->where('status_aktif', true)]);
+
+        if ($search = request('q')) {
+            $query->where(function($q) use ($search) {
+                $q->where('nama', 'like', "%{$search}%")
+                  ->orWhere('deskripsi', 'like', "%{$search}%")
+                  ->orWhere('jadwal', 'like', "%{$search}%")
+                  ->orWhere('lokasi', 'like', "%{$search}%");
+            });
+        }
+
+        $ekskuls = $query->paginate(10)->withQueryString();
+
+        $totalEkskul   = \App\Models\Ekstrakurikuler::count();
+        $totalAnggota  = \App\Models\AnggotaEkskul::where('status_aktif', true)->count();
+        $kegiatanMingguIni = \App\Models\Kegiatan::whereBetween('tanggal', [
+            now()->startOfWeek(), now()->endOfWeek()
+        ])->count();
+        $prestasiBaru  = \App\Models\Sertifikat::where('created_at', '>=', now()->subDays(7))->count();
+
+        return view('admin.ekstrakurikuler.index', compact(
+            'ekskuls', 'totalEkskul', 'totalAnggota', 'kegiatanMingguIni', 'prestasiBaru'
+        ));
+>>>>>>> Stashed changes
     }
 
     /**
