@@ -142,9 +142,6 @@
             @endif
         </div>
     </div>
-<<<<<<< Updated upstream
-</x-app-layout>
-=======
 
 @elseif($selectedEkskul && $laporan->isEmpty())
     <div class="empty-wrap">
@@ -329,4 +326,3 @@ function hitungNilai(input) {
 }
 </script>
 @endsection
->>>>>>> Stashed changes

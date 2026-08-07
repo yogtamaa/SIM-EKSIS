@@ -1,17 +1,5 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Sertifikat Prestasi') }}
-        </h2>
-    </x-slot>
+@extends('layouts.siswa')
 
-<<<<<<< Updated upstream
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            @if (session('success'))
-                <div class="p-4 text-sm text-emerald-800 rounded-lg bg-emerald-50 border border-emerald-100">
-                    {{ session('success') }}
-=======
 @section('title', 'Presensi & Sertifikat')
 @section('topbar_title', 'Presensi & Sertifikat')
 {{-- NOTE: preview-modal starts hidden and is only opened via JS openPreview() --}}
@@ -207,58 +195,9 @@
                 <div class="sert-img-placeholder">
                     <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                     <span>PDF</span>
->>>>>>> Stashed changes
                 </div>
             @endif
 
-            @if ($errors->any())
-                <div class="p-4 text-sm text-red-800 rounded-lg bg-red-50 border border-red-100">
-                    <ul class="list-disc pl-5">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-<<<<<<< Updated upstream
-
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">{{ __('Upload Sertifikat') }}</h3>
-
-                    <form method="POST" action="{{ route('siswa.sertifikat.store') }}" enctype="multipart/form-data" class="space-y-6">
-                        @csrf
-
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div>
-                                <x-input-label for="kategori" :value="__('Kategori')" />
-                                <x-text-input id="kategori" class="block mt-1 w-full" type="text" name="kategori" :value="old('kategori')" required placeholder="Akademik / Non-akademik" />
-                                <x-input-error :messages="$errors->get('kategori')" class="mt-2" />
-                            </div>
-
-                            <div>
-                                <x-input-label for="tingkat_lomba" :value="__('Tingkat Lomba')" />
-                                <x-text-input id="tingkat_lomba" class="block mt-1 w-full" type="text" name="tingkat_lomba" :value="old('tingkat_lomba')" required placeholder="Sekolah / Kota / Provinsi" />
-                                <x-input-error :messages="$errors->get('tingkat_lomba')" class="mt-2" />
-                            </div>
-
-                            <div>
-                                <x-input-label for="tahun" :value="__('Tahun')" />
-                                <x-text-input id="tahun" class="block mt-1 w-full" type="number" name="tahun" :value="old('tahun', now()->year)" min="2000" max="{{ now()->year }}" required />
-                                <x-input-error :messages="$errors->get('tahun')" class="mt-2" />
-                            </div>
-                        </div>
-
-                        <div>
-                            <x-input-label for="file" :value="__('File Sertifikat')" />
-                            <input id="file" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png" required class="block mt-1 w-full text-sm text-gray-700 border border-gray-300 rounded-md cursor-pointer focus:outline-none focus:border-indigo-500 focus:ring-indigo-500">
-                            <p class="mt-1 text-sm text-gray-500">{{ __('Format PDF, JPG, JPEG, atau PNG. Maksimal 5MB.') }}</p>
-                            <x-input-error :messages="$errors->get('file')" class="mt-2" />
-                        </div>
-
-                        <x-primary-button>{{ __('Upload Sertifikat') }}</x-primary-button>
-                    </form>
-=======
         </div>
     </div>
     @empty
@@ -302,82 +241,54 @@
                         <svg viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
                         <p id="file-label"><span style="font-weight:600;color:#1e293b">Klik atau seret file ke sini</span><br><span style="font-size:.74rem;color:#94a3b8">PDF, JPG, PNG — Maks 5MB</span></p>
                         <input id="file-input" type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" required onchange="if(this.files[0]){document.getElementById('file-label').innerHTML='<span style=\'font-weight:700;color:#059669\'>✓ File terpilih:</span><br><span style=\'font-size:.82rem;color:#1e293b;font-weight:600\'>'+this.files[0].name+'</span>';}">
-                    </label>
->>>>>>> Stashed changes
                 </div>
             </div>
-
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center justify-between gap-4 mb-4">
-                        <h3 class="text-lg font-semibold text-gray-900">{{ __('E-Portofolio') }}</h3>
-                        <a href="{{ route('siswa.portofolio.index') }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-900">
-                            {{ __('Buka Halaman Portofolio') }}
-                        </a>
-                    </div>
-
-                    @if ($portofolio->isEmpty())
-                        <p class="text-sm text-gray-500">{{ __('Belum ada sertifikat yang disetujui.') }}</p>
-                    @else
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            @foreach ($portofolio as $item)
-                                <div class="border rounded-lg p-4">
-                                    <div class="font-semibold text-gray-900">{{ $item->kategori }}</div>
-                                    <div class="mt-1 text-sm text-gray-600">{{ $item->tingkat_lomba }} / {{ $item->tahun }}</div>
-                                    <a href="{{ route('siswa.sertifikat.download', $item) }}" class="mt-3 inline-flex text-sm font-semibold text-indigo-600 hover:text-indigo-900">
-                                        {{ __('Lihat File') }}
-                                    </a>
-                                </div>
-                            @endforeach
-                        </div>
-                    @endif
-                </div>
+            <div class="modal-foot">
+                <button type="button" class="btn-cancel" onclick="document.getElementById('upload-modal').style.display='none'">Batal</button>
+                <button type="submit" class="btn-submit">Simpan &amp; Upload</button>
             </div>
+        </form>
+    </div>
+</div>
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">{{ __('Riwayat Sertifikat') }}</h3>
-
-                    @if ($sertifikat->isEmpty())
-                        <p class="text-sm text-gray-500">{{ __('Belum ada sertifikat yang diunggah.') }}</p>
-                    @else
-                        <div class="overflow-x-auto">
-                            <table class="min-w-full divide-y divide-gray-200">
-                                <thead class="bg-gray-50">
-                                    <tr>
-                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">{{ __('Kategori') }}</th>
-                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">{{ __('Tingkat') }}</th>
-                                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-500 uppercase">{{ __('Tahun') }}</th>
-                                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-500 uppercase">{{ __('Status') }}</th>
-                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">{{ __('Alasan') }}</th>
-                                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-500 uppercase">{{ __('File') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-gray-100">
-                                    @foreach ($sertifikat as $item)
-                                        <tr>
-                                            <td class="px-4 py-4 font-semibold text-gray-900">{{ $item->kategori }}</td>
-                                            <td class="px-4 py-4 text-sm text-gray-700">{{ $item->tingkat_lomba }}</td>
-                                            <td class="px-4 py-4 text-center text-sm text-gray-700">{{ $item->tahun }}</td>
-                                            <td class="px-4 py-4 text-center">
-                                                <span class="inline-flex px-2 py-1 text-xs font-semibold rounded bg-gray-100 text-gray-700">
-                                                    {{ ucfirst($item->status) }}
-                                                </span>
-                                            </td>
-                                            <td class="px-4 py-4 text-sm text-gray-700">{{ $item->alasan_penolakan ?: '-' }}</td>
-                                            <td class="px-4 py-4 text-center">
-                                                <a href="{{ route('siswa.sertifikat.download', $item) }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-900">
-                                                    {{ __('Unduh') }}
-                                                </a>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    @endif
-                </div>
-            </div>
+{{-- ===== PREVIEW MODAL ===== --}}
+<div id="preview-modal" style="display:none" class="modal-overlay" onclick="if(event.target===this)closePreview()">
+    <div class="preview-box">
+        <div class="preview-head">
+            <h4 id="preview-title">Preview File Sertifikat</h4>
+            <button class="modal-close" onclick="closePreview()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="preview-body" id="preview-body">
+            <!-- Dynamic PDF or Image preview -->
+        </div>
+        <div class="preview-foot">
+            <button type="button" class="btn-cancel" onclick="closePreview()">Tutup</button>
+            <a id="preview-download-btn" href="#" download class="btn-submit" style="text-decoration:none">Unduh File</a>
         </div>
     </div>
-</x-app-layout>
+</div>
+
+@endsection
+
+@section('scripts')
+<script>
+function openPreview(viewUrl, dlUrl, type, title) {
+    document.getElementById('preview-title').textContent = title || 'Preview File Sertifikat';
+    document.getElementById('preview-download-btn').href = dlUrl;
+    const container = document.getElementById('preview-body');
+    if (type === 'image') {
+        container.innerHTML = `<img src="${viewUrl}" alt="Sertifikat" style="max-width:100%;max-height:70vh;object-fit:contain;margin:auto;display:block;border-radius:8px;">`;
+    } else {
+        container.innerHTML = `<iframe src="${viewUrl}" style="width:100%;height:70vh;border:none;border-radius:8px;"></iframe>`;
+    }
+    document.getElementById('preview-modal').style.display = 'flex';
+}
+
+function closePreview() {
+    document.getElementById('preview-modal').style.display = 'none';
+    document.getElementById('preview-body').innerHTML = '';
+}
+</script>
+@endsection

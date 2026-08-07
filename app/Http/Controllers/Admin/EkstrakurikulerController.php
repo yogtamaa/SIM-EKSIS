@@ -14,10 +14,6 @@ class EkstrakurikulerController extends Controller
      */
     public function index()
     {
-<<<<<<< Updated upstream
-        $ekskuls = Ekstrakurikuler::with('pembina')->get();
-        return view('admin.ekstrakurikuler.index', compact('ekskuls'));
-=======
         $query = Ekstrakurikuler::with('pembina')
             ->withCount(['anggota' => fn($q) => $q->where('status_aktif', true)]);
 
@@ -42,7 +38,6 @@ class EkstrakurikulerController extends Controller
         return view('admin.ekstrakurikuler.index', compact(
             'ekskuls', 'totalEkskul', 'totalAnggota', 'kegiatanMingguIni', 'prestasiBaru'
         ));
->>>>>>> Stashed changes
     }
 
     /**
