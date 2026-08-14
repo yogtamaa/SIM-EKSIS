@@ -27,21 +27,21 @@
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6">
                         <div class="text-sm font-medium text-gray-500">{{ __('Jumlah Anggota Aktif') }}</div>
-                        <div class="mt-2 text-3xl font-semibold text-gray-900">{{ $totalAnggota }}</div>
+                        <div class="mt-2 text-3xl font-semibold text-gray-900">{{ $totalAnggota ?? 0 }}</div>
                     </div>
                 </div>
 
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6">
                         <div class="text-sm font-medium text-gray-500">{{ __('Rata-rata Kehadiran') }}</div>
-                        <div class="mt-2 text-3xl font-semibold text-gray-900">{{ $rataRataKehadiran }}%</div>
+                        <div class="mt-2 text-3xl font-semibold text-gray-900">{{ $rataRataKehadiran ?? 0 }}%</div>
                     </div>
                 </div>
 
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6">
                         <div class="text-sm font-medium text-gray-500">{{ __('Siswa Kurang Aktif') }}</div>
-                        <div class="mt-2 text-3xl font-semibold text-gray-900">{{ $kurangAktif->count() }}</div>
+                        <div class="mt-2 text-3xl font-semibold text-gray-900">{{ isset($kurangAktif) ? $kurangAktif->count() : 0 }}</div>
                     </div>
                 </div>
             </div>
@@ -55,7 +55,7 @@
                         </a>
                     </div>
 
-                    @if ($ringkasanEkskul->isEmpty())
+                    @if (empty($ringkasanEkskul) || $ringkasanEkskul->isEmpty())
                         <p class="text-sm text-gray-500">{{ __('Anda belum ditetapkan sebagai pembina ekstrakurikuler mana pun.') }}</p>
                     @else
                         <div class="space-y-5">
@@ -102,7 +102,7 @@
                 <div class="p-6">
                     <h3 class="text-lg font-semibold text-gray-900 mb-4">{{ __('Daftar Kurang Aktif') }}</h3>
 
-                    @if ($kurangAktif->isEmpty())
+                    @if (empty($kurangAktif) || $kurangAktif->isEmpty())
                         <p class="text-sm text-gray-500">{{ __('Belum ada siswa yang melewati batas absen berturut-turut.') }}</p>
                     @else
                         <div class="overflow-x-auto">
@@ -142,7 +142,7 @@
                 <div class="p-6">
                     <h3 class="text-lg font-semibold text-gray-900 mb-4">{{ __('Rekap Kehadiran Anggota') }}</h3>
 
-                    @if ($ringkasanEkskul->isEmpty())
+                    @if (empty($ringkasanEkskul) || $ringkasanEkskul->isEmpty())
                         <p class="text-sm text-gray-500">{{ __('Belum ada data anggota untuk direkap.') }}</p>
                     @else
                         <div class="overflow-x-auto">

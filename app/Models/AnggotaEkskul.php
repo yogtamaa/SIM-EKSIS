@@ -36,6 +36,11 @@ class AnggotaEkskul extends Model
         return $this->belongsTo(Ekstrakurikuler::class, 'ekskul_id');
     }
 
+    public function ekskul(): BelongsTo
+    {
+        return $this->belongsTo(Ekstrakurikuler::class, 'ekskul_id');
+    }
+
     public function absensi(): HasMany
     {
         return $this->hasMany(Absensi::class, 'anggota_id');

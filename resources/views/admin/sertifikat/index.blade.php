@@ -25,7 +25,7 @@
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6">
-                    @if ($sertifikat->isEmpty())
+                    @if (empty($sertifikat) || $sertifikat->isEmpty())
                         <p class="text-sm text-gray-500">{{ __('Belum ada sertifikat untuk divalidasi.') }}</p>
                     @else
                         <div class="overflow-x-auto">

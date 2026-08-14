@@ -241,6 +241,7 @@
                         <svg viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
                         <p id="file-label"><span style="font-weight:600;color:#1e293b">Klik atau seret file ke sini</span><br><span style="font-size:.74rem;color:#94a3b8">PDF, JPG, PNG — Maks 5MB</span></p>
                         <input id="file-input" type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" required onchange="if(this.files[0]){document.getElementById('file-label').innerHTML='<span style=\'font-weight:700;color:#059669\'>✓ File terpilih:</span><br><span style=\'font-size:.82rem;color:#1e293b;font-weight:600\'>'+this.files[0].name+'</span>';}">
+                    </label>
                 </div>
             </div>
             <div class="modal-foot">

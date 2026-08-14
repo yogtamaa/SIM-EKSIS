@@ -63,7 +63,7 @@
             </span>
         </div>
 
-        @if($anggotaAktif->isEmpty())
+        @if(empty($anggotaAktif) || $anggotaAktif->isEmpty())
             <div class="ekskul-empty">
                 Belum terdaftar di ekskul apapun.<br>
                 <a href="{{ route('siswa.pendaftaran.index') }}" style="color:#1a6b8a;font-weight:600">Daftar sekarang →</a>
@@ -102,7 +102,7 @@
                 </a>
             </div>
 
-            @if($prestasiTerkini->isEmpty())
+            @if(empty($prestasiTerkini) || $prestasiTerkini->isEmpty())
                 <p style="font-size:.82rem;color:#94a3b8;margin:0">
                     Belum ada prestasi. <a href="{{ route('siswa.sertifikat.index') }}" style="color:#1a6b8a;font-weight:600">Upload sertifikat →</a>
                 </p>
@@ -130,7 +130,7 @@
                 <div class="section-header">
                     <span class="section-title" style="font-size:.875rem">Jadwal Minggu Ini</span>
                 </div>
-                @if($jadwalMingguIni->isEmpty())
+                @if(empty($jadwalMingguIni) || $jadwalMingguIni->isEmpty())
                     <div class="jadwal-empty">Tidak ada jadwal kegiatan minggu ini.</div>
                 @else
                     <div class="jadwal-list">

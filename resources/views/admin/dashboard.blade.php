@@ -131,7 +131,7 @@ table.ptbl tr:hover td{background:#fafcff}
             <span class="sc-badge badge-blue">Siswa</span>
         </div>
         <div class="sc-lbl">Siswa Terdaftar</div>
-        <div class="sc-val">{{ number_format($siswaAktif) }}</div>
+        <div class="sc-val">{{ number_format($siswaAktif ?? 0) }}</div>
         <div class="sc-sub">Total akun siswa aktif</div>
     </div>
 
@@ -143,7 +143,7 @@ table.ptbl tr:hover td{background:#fafcff}
             <span class="sc-badge badge-warn">Perlu Validasi</span>
         </div>
         <div class="sc-lbl">Sertifikat Pending</div>
-        <div class="sc-val">{{ $sertPending }}</div>
+        <div class="sc-val">{{ $sertPending ?? 0 }}</div>
         <div class="sc-sub">Menunggu persetujuan Kesiswaan</div>
     </div>
 
@@ -155,7 +155,7 @@ table.ptbl tr:hover td{background:#fafcff}
             <span class="sc-badge badge-teal">Aktif</span>
         </div>
         <div class="sc-lbl">Total Ekskul</div>
-        <div class="sc-val">{{ $totalEkskul }}</div>
+        <div class="sc-val">{{ $totalEkskul ?? 0 }}</div>
         <div class="sc-sub">Ekstrakurikuler berjalan</div>
     </div>
 </div>
@@ -174,7 +174,7 @@ table.ptbl tr:hover td{background:#fafcff}
                 </div>
                 <a href="{{ route('admin.ekstrakurikuler.index') }}" class="card-link">Kelola Ekskul →</a>
             </div>
-            @if($ekskulPartisipasi->isEmpty())
+            @if(empty($ekskulPartisipasi) || $ekskulPartisipasi->isEmpty())
                 <div style="text-align:center;padding:2.5rem;color:#94a3b8;font-size:.82rem">Belum ada data ekstrakurikuler.</div>
             @else
                 @php $maxA = $ekskulPartisipasi->max('anggota_count') ?: 1; @endphp
@@ -211,7 +211,7 @@ table.ptbl tr:hover td{background:#fafcff}
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse($sertTerbaru as $s)
+                        @forelse($sertTerbaru ?? [] as $s)
                         @php
                             $inisial = strtoupper(substr($s->siswa->name ?? '?', 0, 2));
                             $anggota = $s->siswa->anggota->first();
@@ -259,7 +259,6 @@ table.ptbl tr:hover td{background:#fafcff}
 
     {{-- RIGHT COLUMN --}}
     <div class="right-col">
-
         {{-- Import Siswa --}}
         <div class="import-card">
             <p class="import-title">Impor Data Siswa (Excel)</p>
@@ -289,7 +288,7 @@ table.ptbl tr:hover td{background:#fafcff}
             <div style="display:flex;align-items:center;justify-content:space-between">
                 <div>
                     <div class="dc-lbl">Review Sertifikat</div>
-                    <div class="dc-val">{{ $sertPending }}</div>
+                    <div class="dc-val">{{ $sertPending ?? 0 }}</div>
                     <a href="{{ route('admin.sertifikat.index') }}">Validasi Sertifikat →</a>
                 </div>
                 <div style="width:44px;height:44px;border-radius:12px;background:rgba(77,217,228,.18);display:flex;align-items:center;justify-content:center">
@@ -311,7 +310,7 @@ table.ptbl tr:hover td{background:#fafcff}
                     Validasi
                 </a>
                 <a href="{{ route('admin.portofolio.index') }}" class="qlink">
-                    <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 1 4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                     Portofolio
                 </a>
                 <a href="{{ route('notifikasi.index') }}" class="qlink">

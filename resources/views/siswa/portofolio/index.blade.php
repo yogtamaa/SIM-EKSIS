@@ -169,7 +169,7 @@
            <a href="{{ route('siswa.sertifikat.index') }}">Cek status &amp; upload di menu Presensi &amp; Sertifikat →</a></p>
     </div>
     @endforelse
-</div>
+</div>v>
 
 {{-- ===== PREVIEW MODAL ===== --}}
 <div id="preview-modal" style="display:none" class="modal-overlay" onclick="if(event.target===this)closePreview()">

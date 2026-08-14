@@ -87,6 +87,11 @@ class User extends Authenticatable
         return $this->hasMany(AnggotaEkskul::class, 'siswa_id');
     }
 
+    public function anggota(): HasMany
+    {
+        return $this->hasMany(AnggotaEkskul::class, 'siswa_id');
+    }
+
     public function sertifikat(): HasMany
     {
         return $this->hasMany(Sertifikat::class, 'siswa_id');

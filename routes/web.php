@@ -11,6 +11,7 @@ Route::get('/', function () {
 });
 
 use App\Http\Controllers\Auth\PasswordChangeController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\PortofolioController as AdminPortofolioController;
 use App\Http\Controllers\Admin\SertifikatController as AdminSertifikatController;
 use App\Http\Controllers\Pembina\DashboardController as PembinaDashboardController;
@@ -19,6 +20,7 @@ use App\Http\Controllers\Pembina\NilaiAkhirController;
 use App\Http\Controllers\Pembina\PendaftaranEkskulController as PembinaPendaftaranEkskulController;
 use App\Http\Controllers\Pembina\SertifikatController as PembinaSertifikatController;
 use App\Http\Controllers\Sekretaris\AbsensiScanController;
+use App\Http\Controllers\Siswa\DashboardController as SiswaDashboardController;
 use App\Http\Controllers\Siswa\PendaftaranEkskulController as SiswaPendaftaranEkskulController;
 use App\Http\Controllers\Siswa\PortofolioController as SiswaPortofolioController;
 use App\Http\Controllers\Siswa\SertifikatController as SiswaSertifikatController;
@@ -52,9 +54,7 @@ Route::middleware(['auth', 'force_password_change'])->group(function () {
 
     // Admin Routes
     Route::middleware(['role:admin'])->prefix('admin')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('admin.dashboard');
-        })->name('admin.dashboard');
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
         Route::post('/siswa/import', [SiswaImportController::class, 'import'])->name('admin.siswa.import');
         Route::resource('ekstrakurikuler', \App\Http\Controllers\Admin\EkstrakurikulerController::class)->names('admin.ekstrakurikuler');
         Route::get('/sertifikat', [AdminSertifikatController::class, 'index'])->name('admin.sertifikat.index');
@@ -94,9 +94,7 @@ Route::middleware(['auth', 'force_password_change'])->group(function () {
 
     // Siswa Routes
     Route::middleware(['role:siswa'])->prefix('siswa')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('siswa.dashboard');
-        })->name('siswa.dashboard');
+        Route::get('/dashboard', [SiswaDashboardController::class, 'index'])->name('siswa.dashboard');
         Route::get('/pendaftaran', [SiswaPendaftaranEkskulController::class, 'index'])->name('siswa.pendaftaran.index');
         Route::post('/pendaftaran/{ekstrakurikuler}', [SiswaPendaftaranEkskulController::class, 'store'])->name('siswa.pendaftaran.store');
         Route::get('/sertifikat', [SiswaSertifikatController::class, 'index'])->name('siswa.sertifikat.index');
