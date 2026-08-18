@@ -138,7 +138,9 @@
         $viewUrl = route('siswa.sertifikat.view', $item);
         $dlUrl   = route('siswa.sertifikat.download', $item);
         $validatorName = $item->validator ? $item->validator->name : 'Kesiswaan';
-        $issuedDate = $item->updated_at ? $item->updated_at->translatedFormat('M Y') : $item->tahun;
+        $issuedDate = ($item->updated_at instanceof \Carbon\Carbon) 
+            ? $item->updated_at->translatedFormat('M Y') 
+            : $item->tahun;
     @endphp
     <div class="porto-item">
         <h3 class="porto-item-title">{{ $item->kategori }}</h3>
@@ -169,14 +171,14 @@
            <a href="{{ route('siswa.sertifikat.index') }}">Cek status &amp; upload di menu Presensi &amp; Sertifikat →</a></p>
     </div>
     @endforelse
-</div>v>
+</div>
 
 {{-- ===== PREVIEW MODAL ===== --}}
-<div id="preview-modal" style="display:none" class="modal-overlay" onclick="if(event.target===this)closePreview()">
+<div id="preview-modal" style="display:none" class="preview-overlay" onclick="if(event.target===this)closePreview()">
     <div class="preview-box">
         <div class="preview-head">
-            <h4 id="preview-title">Preview File Sertifikat</h4>
-            <button class="modal-close" onclick="closePreview()">
+            <h3 id="preview-title" style="font-size:.95rem;font-weight:700;color:#1e293b;margin:0">Preview File Sertifikat</h3>
+            <button class="modal-close-btn" onclick="closePreview()">
                 <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
@@ -184,8 +186,8 @@
             <!-- Dynamic PDF or Image preview -->
         </div>
         <div class="preview-foot">
-            <button type="button" class="btn-cancel" onclick="closePreview()">Tutup</button>
-            <a id="preview-download-btn" href="#" download class="btn-submit" style="text-decoration:none">Unduh File</a>
+            <button type="button" class="btn-close" onclick="closePreview()">Tutup</button>
+            <a id="preview-download-btn" href="#" download class="btn-dl" style="text-decoration:none">Unduh File</a>
         </div>
     </div>
 </div>
