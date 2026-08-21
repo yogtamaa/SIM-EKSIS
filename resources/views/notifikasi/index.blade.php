@@ -1,14 +1,16 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between gap-4">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <div class="flex min-w-0 flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <h2 class="text-xl font-semibold leading-tight text-eksis-ink">
                 {{ __('Notifikasi') }}
             </h2>
 
             <form method="POST" action="{{ route('notifikasi.read-all') }}">
                 @csrf
                 @method('PATCH')
-                <x-primary-button>{{ __('Tandai Semua Dibaca') }}</x-primary-button>
+                <button type="submit" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-eksis-input bg-eksis-navy px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.08em] text-white transition hover:bg-eksis-ink md:w-auto">
+                    {{ __('Tandai Semua Dibaca') }}
+                </button>
             </form>
         </div>
     </x-slot>
@@ -24,13 +26,13 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="divide-y divide-gray-100">
                     @forelse ($notifikasi as $item)
-                        <div class="p-5 {{ $item->dibaca ? 'bg-white' : 'bg-indigo-50' }}">
+                        <div class="p-5 {{ $item->dibaca ? 'bg-white' : 'bg-eksis-teal/10' }}">
                             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                                 <div>
                                     <div class="flex items-center gap-2">
                                         <h3 class="font-semibold text-gray-900">{{ $item->judul }}</h3>
                                         @unless ($item->dibaca)
-                                            <span class="inline-flex px-2 py-0.5 text-xs font-semibold rounded bg-indigo-100 text-indigo-700">{{ __('Baru') }}</span>
+                                            <span class="inline-flex rounded-full bg-eksis-teal/15 px-2 py-0.5 text-xs font-bold text-[#276485]">{{ __('Baru') }}</span>
                                         @endunless
                                     </div>
                                     <p class="mt-1 text-sm text-gray-700">{{ $item->pesan }}</p>
@@ -41,7 +43,7 @@
                                     <form method="POST" action="{{ route('notifikasi.read', $item) }}">
                                         @csrf
                                         @method('PATCH')
-                                        <button type="submit" class="text-sm font-semibold text-indigo-600 hover:text-indigo-900">
+                                        <button type="submit" class="text-sm font-semibold text-[#276485] hover:text-eksis-navy">
                                             {{ __('Tandai dibaca') }}
                                         </button>
                                     </form>

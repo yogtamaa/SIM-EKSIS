@@ -1,11 +1,14 @@
 <section>
     <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Profile Information') }}
+        <p class="text-xs font-bold uppercase tracking-[0.16em] text-eksis-teal">
+            Data Profil
+        </p>
+        <h2 class="mt-2 text-xl font-bold text-eksis-ink">
+            {{ __('Informasi Akun') }}
         </h2>
 
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __("Update your account's profile information and email address.") }}
+        <p class="mt-2 text-sm leading-6 text-eksis-muted">
+            {{ __('Perbarui nama dan email akun yang dipakai untuk masuk SIM-EKSIS.') }}
         </p>
     </header>
 
@@ -18,14 +21,14 @@
         @method('patch')
 
         <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
+            <x-input-label for="name" :value="__('Nama')" class="text-eksis-ink" />
+            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full rounded-eksis-input border-gray-300 focus:border-[#276485] focus:ring-[#276485]" :value="old('name', $user->name)" required autofocus autocomplete="name" />
             <x-input-error class="mt-2" :messages="$errors->get('name')" />
         </div>
 
         <div>
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
+            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full rounded-eksis-input border-gray-300 focus:border-[#276485] focus:ring-[#276485]" :value="old('email', $user->email)" required autocomplete="username" />
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
@@ -33,7 +36,7 @@
                     <p class="text-sm mt-2 text-gray-800">
                         {{ __('Your email address is unverified.') }}
 
-                        <button form="send-verification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <button form="send-verification" class="rounded-md text-sm text-[#276485] underline hover:text-eksis-navy focus:outline-none focus:ring-2 focus:ring-[#276485] focus:ring-offset-2">
                             {{ __('Click here to re-send the verification email.') }}
                         </button>
                     </p>
@@ -48,7 +51,9 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
+            <button type="submit" class="inline-flex min-h-[44px] items-center justify-center rounded-eksis-input bg-eksis-navy px-5 py-2 text-sm font-bold text-white shadow-eksis-soft transition hover:bg-eksis-ink focus:outline-none focus:ring-2 focus:ring-[#276485] focus:ring-offset-2">
+                {{ __('Simpan Profil') }}
+            </button>
 
             @if (session('status') === 'profile-updated')
                 <p
@@ -56,8 +61,8 @@
                     x-show="show"
                     x-transition
                     x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm text-gray-600"
-                >{{ __('Saved.') }}</p>
+                    class="text-sm font-semibold text-eksis-success"
+                >{{ __('Tersimpan.') }}</p>
             @endif
         </div>
     </form>

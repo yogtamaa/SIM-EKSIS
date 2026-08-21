@@ -1,14 +1,14 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="min-w-0 break-words text-xl font-semibold leading-tight text-eksis-ink">
             {{ __('Tambah Ekstrakurikuler') }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="min-w-0 overflow-x-hidden px-4 py-5 sm:px-6 lg:px-10 lg:py-10">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm rounded-2xl border border-gray-100">
-                <div class="p-8">
+            <div class="overflow-hidden rounded-eksis-panel border border-eksis-line/20 bg-white shadow-eksis-card">
+                <div class="p-5 sm:p-8">
                     <form method="POST" action="{{ route('admin.ekstrakurikuler.store') }}" class="space-y-6">
                         @csrf
 
@@ -22,14 +22,14 @@
                         <!-- Deskripsi -->
                         <div>
                             <x-input-label for="deskripsi" :value="__('Deskripsi')" />
-                            <textarea id="deskripsi" name="deskripsi" rows="4" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" placeholder="Masukkan deskripsi singkat tentang kegiatan ekskul...">{{ old('deskripsi') }}</textarea>
+                            <textarea id="deskripsi" name="deskripsi" rows="4" class="mt-1 block w-full rounded-eksis-input border-gray-300 shadow-sm focus:border-[#276485] focus:ring-[#276485]" placeholder="Masukkan deskripsi singkat tentang kegiatan ekskul...">{{ old('deskripsi') }}</textarea>
                             <x-input-error :messages="$errors->get('deskripsi')" class="mt-2" />
                         </div>
 
                         <!-- Pembina -->
                         <div>
                             <x-input-label for="pembina_id" :value="__('Pembina Ekskul')" />
-                            <select id="pembina_id" name="pembina_id" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                            <select id="pembina_id" name="pembina_id" class="mt-1 block w-full rounded-eksis-input border-gray-300 shadow-sm focus:border-[#276485] focus:ring-[#276485]" required>
                                 <option value="">{{ __('-- Pilih Pembina --') }}</option>
                                 @foreach($pembinas as $pembina)
                                     <option value="{{ $pembina->id }}" {{ old('pembina_id') == $pembina->id ? 'selected' : '' }}>
@@ -64,13 +64,13 @@
                         </div>
 
                         <!-- Actions -->
-                        <div class="flex items-center justify-end space-x-3 pt-6 border-t border-gray-100">
-                            <a href="{{ route('admin.ekstrakurikuler.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
+                        <div class="flex flex-col gap-3 border-t border-gray-100 pt-6 sm:flex-row sm:items-center sm:justify-end">
+                            <a href="{{ route('admin.ekstrakurikuler.index') }}" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-eksis-input border border-eksis-line bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-eksis-slate shadow-sm transition hover:bg-eksis-ice focus:outline-none focus:ring-2 focus:ring-[#276485] focus:ring-offset-2 sm:w-auto">
                                 {{ __('Batal') }}
                             </a>
-                            <x-primary-button>
+                            <button type="submit" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-eksis-input bg-eksis-navy px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-eksis-soft transition hover:bg-eksis-ink focus:outline-none focus:ring-2 focus:ring-[#276485] focus:ring-offset-2 sm:w-auto">
                                 {{ __('Simpan') }}
-                            </x-primary-button>
+                            </button>
                         </div>
                     </form>
                 </div>

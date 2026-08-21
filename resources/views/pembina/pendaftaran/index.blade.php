@@ -55,16 +55,20 @@
                                             </td>
                                             <td class="px-4 py-4">
                                                 @if ($item->status === \App\Models\Pendaftaran::STATUS_PENDING)
-                                                    <div class="flex justify-center gap-2">
+                                                    <div class="flex flex-col justify-center gap-2 sm:flex-row">
                                                         <form method="POST" action="{{ route('pembina.pendaftaran.accept', $item) }}">
                                                             @csrf
                                                             @method('PATCH')
-                                                            <x-primary-button>{{ __('Terima') }}</x-primary-button>
+                                                            <button type="submit" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-eksis-input bg-eksis-teal px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-eksis-navy transition hover:bg-eksis-cyan sm:w-auto">
+                                                                {{ __('Terima') }}
+                                                            </button>
                                                         </form>
                                                         <form method="POST" action="{{ route('pembina.pendaftaran.reject', $item) }}">
                                                             @csrf
                                                             @method('PATCH')
-                                                            <x-secondary-button>{{ __('Tolak') }}</x-secondary-button>
+                                                            <button type="submit" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-eksis-input border border-[#276485]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#276485] transition hover:border-[#276485]/40 hover:bg-eksis-canvas sm:w-auto">
+                                                                {{ __('Tolak') }}
+                                                            </button>
                                                         </form>
                                                     </div>
                                                 @else

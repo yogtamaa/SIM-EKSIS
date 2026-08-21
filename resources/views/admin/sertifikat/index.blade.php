@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="min-w-0 break-words text-xl font-semibold leading-tight text-eksis-ink">
             {{ __('Validasi Sertifikat Prestasi') }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="min-w-0 overflow-x-hidden px-4 py-5 sm:px-6 lg:px-10 lg:py-10">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             @if (session('success'))
                 <div class="p-4 text-sm text-emerald-800 rounded-lg bg-emerald-50 border border-emerald-100">
@@ -23,7 +23,7 @@
                 </div>
             @endif
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="overflow-hidden rounded-eksis-panel border border-eksis-line/20 bg-white shadow-eksis-card">
                 <div class="p-6">
                     @if ($sertifikat->isEmpty())
                         <p class="text-sm text-gray-500">{{ __('Belum ada sertifikat untuk divalidasi.') }}</p>
@@ -76,7 +76,7 @@
                                                         </div>
                                                     @endif
                                                     <div class="flex items-center gap-1.5 mt-1">
-                                                        <button type="button" onclick="openPreviewModal('{{ $viewUrl }}', '{{ $downloadUrl }}', '{{ $isImage ? 'image' : 'pdf' }}')" class="text-xs font-semibold text-indigo-600 hover:underline">Preview</button>
+                                                        <button type="button" onclick="openPreviewModal('{{ $viewUrl }}', '{{ $downloadUrl }}', '{{ $isImage ? 'image' : 'pdf' }}')" class="text-xs font-semibold text-[#276485] hover:underline">Preview</button>
                                                         <span class="text-gray-300 text-xs">|</span>
                                                         <a href="{{ $downloadUrl }}" class="text-xs font-semibold text-gray-600 hover:underline">Unduh</a>
                                                     </div>
@@ -95,14 +95,18 @@
                                                         <form method="POST" action="{{ route('admin.sertifikat.approve', $item) }}" class="w-full">
                                                             @csrf
                                                             @method('PATCH')
-                                                            <x-primary-button class="w-full justify-center text-xs py-1.5 bg-emerald-600 hover:bg-emerald-700">{{ __('Setujui') }}</x-primary-button>
+                                                            <button type="submit" class="inline-flex min-h-[36px] w-full items-center justify-center rounded-eksis-input bg-eksis-success px-3 py-1.5 text-xs font-bold text-eksis-ink shadow-sm transition hover:bg-emerald-300">
+                                                                {{ __('Setujui') }}
+                                                            </button>
                                                         </form>
 
                                                         <form method="POST" action="{{ route('admin.sertifikat.reject', $item) }}" class="w-full space-y-1.5">
                                                             @csrf
                                                             @method('PATCH')
-                                                            <textarea name="alasan_penolakan" rows="1.5" class="block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-xs" required placeholder="Alasan penolakan"></textarea>
-                                                            <x-secondary-button class="w-full justify-center text-xs py-1">{{ __('Tolak') }}</x-secondary-button>
+                                                            <textarea name="alasan_penolakan" rows="1.5" class="block w-full rounded-eksis-input border-gray-300 text-xs shadow-sm focus:border-[#276485] focus:ring-[#276485]" required placeholder="Alasan penolakan"></textarea>
+                                                            <button type="submit" class="inline-flex min-h-[36px] w-full items-center justify-center rounded-eksis-input border border-red-200 bg-red-50 px-3 py-1 text-xs font-bold text-red-700 shadow-sm transition hover:bg-red-100">
+                                                                {{ __('Tolak') }}
+                                                            </button>
                                                         </form>
                                                     </div>
                                                 @else
@@ -143,7 +147,7 @@
                     <!-- Dynamic iframe / img content will be loaded here -->
                 </div>
                 <div class="bg-gray-50 px-4 py-3 border-t flex justify-end gap-3 flex-none">
-                    <a id="modal-download-btn" href="#" class="inline-flex justify-center px-4 py-2 text-sm font-semibold text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700 transition">
+                    <a id="modal-download-btn" href="#" class="inline-flex justify-center rounded-eksis-input border border-transparent bg-eksis-navy px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-eksis-ink">
                         Unduh Berkas
                     </a>
                     <button type="button" class="inline-flex justify-center px-4 py-2 text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 transition" onclick="closePreviewModal()">

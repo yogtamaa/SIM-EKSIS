@@ -17,7 +17,7 @@
 
                             <div>
                                 <x-input-label for="ekskul_id" :value="__('Ekstrakurikuler')" />
-                                <select id="ekskul_id" name="ekskul_id" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                <select id="ekskul_id" name="ekskul_id" class="mt-1 block w-full rounded-eksis-input border-gray-300 shadow-sm focus:border-[#276485] focus:ring-[#276485]" required>
                                     <option value="">{{ __('-- Pilih Ekskul --') }}</option>
                                     @foreach ($ekskuls as $ekskul)
                                         <option value="{{ $ekskul->id }}" {{ old('ekskul_id') == $ekskul->id ? 'selected' : '' }}>
@@ -48,11 +48,13 @@
                                 </div>
                             </div>
 
-                            <div class="flex justify-end gap-3 pt-4">
-                                <a href="{{ route('pembina.kegiatan.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50">
+                            <div class="flex flex-col justify-end gap-3 pt-4 sm:flex-row">
+                                <a href="{{ route('pembina.kegiatan.index') }}" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-eksis-input border border-[#276485]/20 bg-white px-4 py-3 text-xs font-bold uppercase tracking-[0.08em] text-[#276485] transition hover:border-[#276485]/40 hover:bg-eksis-canvas sm:w-auto">
                                     {{ __('Batal') }}
                                 </a>
-                                <x-primary-button>{{ __('Simpan Kegiatan') }}</x-primary-button>
+                                <button type="submit" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-eksis-input bg-eksis-navy px-4 py-3 text-xs font-bold uppercase tracking-[0.08em] text-white transition hover:bg-eksis-ink sm:w-auto">
+                                    {{ __('Simpan Kegiatan') }}
+                                </button>
                             </div>
                         </form>
                     @endif

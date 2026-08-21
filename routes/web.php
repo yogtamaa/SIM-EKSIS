@@ -21,6 +21,7 @@ use App\Http\Controllers\Sekretaris\AbsensiScanController;
 use App\Http\Controllers\Siswa\PendaftaranEkskulController as SiswaPendaftaranEkskulController;
 use App\Http\Controllers\Siswa\PortofolioController as SiswaPortofolioController;
 use App\Http\Controllers\Siswa\SertifikatController as SiswaSertifikatController;
+use App\Http\Controllers\Siswa\DashboardController as SiswaDashboardController;
 use App\Http\Controllers\SiswaImportController;
 
 Route::middleware(['auth'])->group(function () {
@@ -90,9 +91,7 @@ Route::middleware(['auth', 'force_password_change'])->group(function () {
 
     // Siswa Routes
     Route::middleware(['role:siswa'])->prefix('siswa')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('siswa.dashboard');
-        })->name('siswa.dashboard');
+        Route::get('/dashboard', [SiswaDashboardController::class, 'index'])->name('siswa.dashboard');
         Route::get('/pendaftaran', [SiswaPendaftaranEkskulController::class, 'index'])->name('siswa.pendaftaran.index');
         Route::post('/pendaftaran/{ekstrakurikuler}', [SiswaPendaftaranEkskulController::class, 'store'])->name('siswa.pendaftaran.store');
         Route::get('/sertifikat', [SiswaSertifikatController::class, 'index'])->name('siswa.sertifikat.index');

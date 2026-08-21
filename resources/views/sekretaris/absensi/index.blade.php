@@ -1,14 +1,18 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Scan Absensi QR') }}
-        </h2>
+        Scan Absensi QR
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
+    <div class="px-4 py-5 sm:px-6 lg:px-10 lg:py-10">
+        <div class="mb-6 lg:mb-8">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-eksis-teal">Presensi Lapangan</p>
+            <h1 class="mt-2 text-2xl font-semibold leading-tight text-eksis-ink sm:text-3xl">Scan QR anggota ekskul</h1>
+            <p class="mt-2 max-w-2xl text-sm leading-6 text-eksis-muted">Pilih kegiatan, aktifkan kamera, lalu arahkan ke QR siswa. Input manual tetap tersedia saat kamera tidak stabil.</p>
+        </div>
+
+        <div class="space-y-4">
             @if ($errors->any())
-                <div class="p-4 text-sm text-red-800 rounded-lg bg-red-50 border border-red-100">
+                <div class="rounded-eksis-card border border-red-200 bg-red-50 p-4 text-sm text-red-800 shadow-eksis-card">
                     <ul class="list-disc pl-5">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -18,66 +22,81 @@
             @endif
 
             @if (session('success'))
-                <div class="p-4 text-sm text-emerald-800 rounded-lg bg-emerald-50 border border-emerald-100">
+                <div class="rounded-eksis-card border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 shadow-eksis-card">
                     {{ session('success') }}
                 </div>
             @endif
 
-            <div id="scan-message" class="hidden p-4 text-sm rounded-lg border"></div>
-
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 space-y-6">
-                    @if ($kegiatan->isEmpty())
-                        <p class="text-sm text-gray-500">{{ __('Belum ada kegiatan tersedia. Pembina harus membuat kegiatan sebelum absensi QR dimulai.') }}</p>
-                    @else
-                        <div>
-                            <x-input-label for="kegiatan_id" :value="__('Kegiatan')" />
-                            <select id="kegiatan_id" name="kegiatan_id" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                                @foreach ($kegiatan as $item)
-                                    <option value="{{ $item->id }}">
-                                        {{ $item->ekstrakurikuler->nama }} - {{ $item->nama_kegiatan }} ({{ $item->tanggal->format('d/m/Y') }} {{ \Illuminate\Support\Carbon::parse($item->jam)->format('H:i') }})
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                            <div class="space-y-4">
-                                <div id="reader" class="w-full min-h-[280px] rounded-lg border border-gray-200 bg-gray-50 overflow-hidden flex items-center justify-center text-sm text-gray-500">
-                                    {{ __('Kamera scanner siap dimuat.') }}
-                                </div>
-
-                                <div class="flex flex-wrap gap-3">
-                                    <x-primary-button type="button" id="start-scan">
-                                        {{ __('Mulai Scan Kamera') }}
-                                    </x-primary-button>
-                                    <x-secondary-button type="button" id="stop-scan">
-                                        {{ __('Berhenti') }}
-                                    </x-secondary-button>
-                                </div>
-                            </div>
-
-                            <div>
-                                <form id="manual-scan-form" method="POST" action="{{ route('sekretaris.absensi.store') }}" class="space-y-4">
-                                    @csrf
-                                    <input type="hidden" name="kegiatan_id" id="manual_kegiatan_id" value="{{ $kegiatan->first()->id }}">
-
-                                    <div>
-                                        <x-input-label for="qr_code" :value="__('Input QR Code Manual')" />
-                                        <textarea id="qr_code" name="qr_code" rows="6" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm font-mono text-sm" required placeholder="Tempel hasil QR Code siswa di sini"></textarea>
-                                        <x-input-error :messages="$errors->get('qr_code')" class="mt-2" />
-                                    </div>
-
-                                    <x-primary-button>
-                                        {{ __('Simpan Absensi') }}
-                                    </x-primary-button>
-                                </form>
-                            </div>
-                        </div>
-                    @endif
-                </div>
-            </div>
+            <div id="scan-message" class="hidden rounded-eksis-card border p-4 text-sm font-semibold shadow-eksis-card"></div>
         </div>
+
+        @if ($kegiatan->isEmpty())
+            <section class="mt-6 rounded-eksis-card border-l-4 border-eksis-teal bg-eksis-teal/10 p-6 shadow-eksis-card sm:p-8">
+                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-eksis-teal">Belum siap</p>
+                <h2 class="mt-4 text-xl font-bold text-eksis-ink">Belum ada kegiatan tersedia</h2>
+                <p class="mt-3 text-sm leading-6 text-eksis-slate">Pembina harus membuat kegiatan sebelum absensi QR dimulai.</p>
+            </section>
+        @else
+            <div class="mt-6 grid gap-5 xl:grid-cols-12 xl:gap-8">
+                <section class="rounded-eksis-card bg-white p-5 shadow-eksis-card sm:p-6 xl:col-span-5">
+                    <label for="kegiatan_id" class="block text-xs font-semibold uppercase tracking-[0.12em] text-eksis-slate">Kegiatan</label>
+                    <select id="kegiatan_id" name="kegiatan_id" class="mt-2 block min-h-[52px] w-full rounded-eksis-input border border-eksis-line/40 bg-eksis-canvas px-4 py-3 text-base font-semibold text-eksis-ink shadow-sm focus:border-[#276485] focus:ring-[#276485]" required>
+                        @foreach ($kegiatan as $item)
+                            <option value="{{ $item->id }}">
+                                {{ $item->ekstrakurikuler->nama }} - {{ $item->nama_kegiatan }} ({{ $item->tanggal->format('d/m/Y') }} {{ \Illuminate\Support\Carbon::parse($item->jam)->format('H:i') }})
+                            </option>
+                        @endforeach
+                    </select>
+                    <p class="mt-3 text-xs leading-5 text-eksis-muted">Pastikan kegiatan sesuai sebelum mulai scan agar absensi tercatat pada sesi yang benar.</p>
+                </section>
+
+                <section class="rounded-eksis-card bg-eksis-navy p-5 text-white shadow-eksis-card sm:p-6 xl:col-span-7">
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#7ea7cd]">Kamera Scanner</p>
+                            <h2 class="mt-2 text-2xl font-semibold">Arahkan kamera ke QR siswa</h2>
+                        </div>
+                        <span class="inline-flex w-fit rounded-full bg-eksis-teal px-3 py-1 text-[11px] font-bold uppercase text-eksis-navy">Siap Scan</span>
+                    </div>
+
+                    <div id="reader" class="mt-5 flex min-h-[360px] w-full items-center justify-center overflow-hidden rounded-eksis-card border border-white/10 bg-[#062f49] text-center text-sm font-semibold leading-6 text-[#7ea7cd] shadow-inner sm:min-h-[420px] xl:min-h-[500px]">
+                        Kamera scanner siap dimuat.
+                    </div>
+
+                    <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <button type="button" id="start-scan" class="inline-flex min-h-[60px] items-center justify-center rounded-eksis-card bg-eksis-teal px-5 py-4 text-base font-bold text-eksis-navy shadow-[0_10px_20px_rgba(76,177,183,.25)] transition hover:bg-eksis-cyan focus:outline-none focus:ring-2 focus:ring-eksis-cyan focus:ring-offset-2 focus:ring-offset-eksis-navy">
+                            Mulai Scan Kamera
+                        </button>
+                        <button type="button" id="stop-scan" class="inline-flex min-h-[60px] items-center justify-center rounded-eksis-card border border-white/15 bg-white/10 px-5 py-4 text-base font-bold text-white transition hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-eksis-navy">
+                            Berhenti
+                        </button>
+                    </div>
+                </section>
+
+                <section class="rounded-eksis-card bg-gradient-to-br from-white to-eksis-ice p-5 shadow-eksis-card sm:p-6 xl:col-span-5">
+                    <form id="manual-scan-form" method="POST" action="{{ route('sekretaris.absensi.store') }}" class="space-y-4">
+                        @csrf
+                        <input type="hidden" name="kegiatan_id" id="manual_kegiatan_id" value="{{ $kegiatan->first()->id }}">
+
+                        <div>
+                            <label for="qr_code" class="block text-xs font-semibold uppercase tracking-[0.12em] text-eksis-slate">Input QR Code Manual</label>
+                            <textarea id="qr_code" name="qr_code" rows="7" class="mt-2 block w-full rounded-eksis-card border border-eksis-line/40 bg-white p-4 font-mono text-base leading-6 text-eksis-ink shadow-sm placeholder:text-eksis-line focus:border-[#276485] focus:ring-[#276485]" required placeholder="Tempel hasil QR Code siswa di sini"></textarea>
+                            <x-input-error :messages="$errors->get('qr_code')" class="mt-2" />
+                        </div>
+
+                        <button type="submit" class="inline-flex min-h-[60px] w-full items-center justify-center rounded-eksis-card bg-eksis-navy px-5 py-4 text-base font-bold text-white shadow-[0_10px_20px_rgba(9,60,93,.20)] transition hover:bg-eksis-ink focus:outline-none focus:ring-2 focus:ring-[#276485] focus:ring-offset-2">
+                            Simpan Absensi
+                        </button>
+                    </form>
+                </section>
+
+                <section class="rounded-eksis-card border-l-4 border-eksis-teal bg-eksis-teal/10 p-5 shadow-eksis-card sm:p-6 xl:col-span-7">
+                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-eksis-teal">Catatan Operasional</p>
+                    <h2 class="mt-4 text-xl font-bold text-eksis-ink">Scan di HP dibuat untuk satu tangan</h2>
+                    <p class="mt-3 text-sm leading-6 text-eksis-slate">Area kamera dibuat penuh dan tombol utama minimal 60px agar mudah ditekan. Saat QR terbaca, kode otomatis masuk ke input manual dan absensi dikirim ke server.</p>
+                </section>
+            </div>
+        @endif
     </div>
 
     @if ($kegiatan->isNotEmpty())
@@ -101,8 +120,8 @@
                 const showMessage = (message, isError = false) => {
                     messageBox.textContent = message;
                     messageBox.className = isError
-                        ? 'p-4 text-sm rounded-lg border text-red-800 bg-red-50 border-red-100'
-                        : 'p-4 text-sm rounded-lg border text-emerald-800 bg-emerald-50 border-emerald-100';
+                        ? 'rounded-eksis-card border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800 shadow-eksis-card'
+                        : 'rounded-eksis-card border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 shadow-eksis-card';
                 };
 
                 const submitScan = async (qrCode) => {
@@ -146,7 +165,7 @@
                     try {
                         await scanner.start(
                             { facingMode: 'environment' },
-                            { fps: 10, qrbox: { width: 240, height: 240 } },
+                            { fps: 10, qrbox: { width: 280, height: 280 } },
                             (decodedText) => {
                                 qrCodeInput.value = decodedText;
                                 submitScan(decodedText);

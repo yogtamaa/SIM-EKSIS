@@ -92,6 +92,11 @@ class User extends Authenticatable
         return $this->hasMany(Sertifikat::class, 'siswa_id');
     }
 
+    public function approvedSertifikat(): HasMany
+    {
+        return $this->sertifikat()->approved();
+    }
+
     public function notifikasi(): HasMany
     {
         return $this->hasMany(Notifikasi::class);

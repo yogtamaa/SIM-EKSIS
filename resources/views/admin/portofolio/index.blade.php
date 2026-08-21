@@ -1,13 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="min-w-0 break-words text-xl font-semibold leading-tight text-eksis-ink">
             {{ __('Portofolio Prestasi Siswa') }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="min-w-0 overflow-x-hidden px-4 py-5 sm:px-6 lg:px-10 lg:py-10">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="overflow-hidden rounded-eksis-panel border border-eksis-line/20 bg-white shadow-eksis-card">
                 <div class="p-6">
                     @if ($siswa->isEmpty())
                         <p class="text-sm text-gray-500">{{ __('Belum ada siswa dengan prestasi tervalidasi.') }}</p>
@@ -30,7 +30,7 @@
                                             </td>
                                             <td class="px-4 py-4 text-center text-sm text-gray-700">{{ $item->jumlah_prestasi_tervalidasi }}</td>
                                             <td class="px-4 py-4 text-center">
-                                                <a href="{{ route('admin.portofolio.show', $item) }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-900">
+                                                <a href="{{ route('admin.portofolio.show', $item) }}" class="text-sm font-semibold text-[#276485] hover:text-eksis-navy">
                                                     {{ __('Lihat Portofolio') }}
                                                 </a>
                                             </td>

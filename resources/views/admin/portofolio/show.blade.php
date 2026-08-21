@@ -1,13 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight no-print">
+        <h2 class="min-w-0 break-words text-xl font-semibold leading-tight text-eksis-ink no-print">
             {{ __('Portofolio Prestasi') }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="min-w-0 overflow-x-hidden px-4 py-5 sm:px-6 lg:px-10 lg:py-10">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg no-print-area">
+            <div class="overflow-hidden rounded-eksis-panel border border-eksis-line/20 bg-white shadow-eksis-card no-print-area">
                 <div class="p-6">
                     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                         <div>
@@ -17,7 +17,7 @@
                         <div class="text-sm text-gray-600 flex flex-col items-end gap-2">
                             <div>{{ __('Prestasi tervalidasi:') }} <span class="font-semibold text-gray-900">{{ $portofolio->count() }}</span></div>
                             @if (!$portofolio->isEmpty())
-                                <button onclick="window.print()" class="no-print inline-flex items-center px-3 py-1.5 bg-gray-800 text-white rounded-md text-xs font-semibold uppercase tracking-widest hover:bg-gray-700 transition">
+                                <button onclick="window.print()" class="no-print inline-flex items-center rounded-eksis-input bg-eksis-navy px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-eksis-ink">
                                     <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
                                     </svg>
@@ -45,7 +45,7 @@
                 </div>
             </div>
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border border-gray-100" id="print-area">
+            <div class="overflow-hidden rounded-eksis-panel border border-eksis-line/20 bg-white shadow-eksis-card" id="print-area">
                 <div class="p-6">
                     @if ($portofolio->isEmpty())
                         <p class="text-sm text-gray-500 no-print">{{ __('Siswa ini belum memiliki prestasi tervalidasi.') }}</p>
@@ -99,7 +99,7 @@
                                             <td class="px-4 py-4 text-center text-sm space-x-2 no-print">
                                                 <button type="button" 
                                                         onclick="openPreviewModal('{{ $viewUrl }}', '{{ $downloadUrl }}', '{{ $isImage ? 'image' : 'pdf' }}')" 
-                                                        class="text-indigo-600 hover:text-indigo-900 font-semibold">
+                                                        class="font-semibold text-[#276485] hover:text-eksis-navy">
                                                     {{ __('Preview') }}
                                                 </button>
                                                 <span class="text-gray-300">|</span>
@@ -154,7 +154,7 @@
                     <!-- Dynamic iframe / img content will be loaded here -->
                 </div>
                 <div class="bg-gray-50 px-4 py-3 border-t flex justify-end gap-3 flex-none">
-                    <a id="modal-download-btn" href="#" class="inline-flex justify-center px-4 py-2 text-sm font-semibold text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700 transition">
+                    <a id="modal-download-btn" href="#" class="inline-flex justify-center rounded-eksis-input border border-transparent bg-eksis-navy px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-eksis-ink">
                         Unduh Berkas
                     </a>
                     <button type="button" class="inline-flex justify-center px-4 py-2 text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 transition" onclick="closePreviewModal()">

@@ -31,7 +31,7 @@
                         <form method="GET" action="{{ route('pembina.nilai-akhir.index') }}" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
                             <div>
                                 <x-input-label for="ekskul_id" :value="__('Ekstrakurikuler')" />
-                                <select id="ekskul_id" name="ekskul_id" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                <select id="ekskul_id" name="ekskul_id" class="mt-1 block w-full rounded-eksis-input border-gray-300 shadow-sm focus:border-[#276485] focus:ring-[#276485]" required>
                                     <option value="">{{ __('Pilih ekskul') }}</option>
                                     @foreach ($ekskuls as $ekskul)
                                         <option value="{{ $ekskul->id }}" @selected((int) request('ekskul_id') === $ekskul->id)>
@@ -47,7 +47,9 @@
                             </div>
 
                             <div>
-                                <x-primary-button>{{ __('Tampilkan') }}</x-primary-button>
+                                <button type="submit" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-eksis-input bg-eksis-navy px-4 py-3 text-xs font-bold uppercase tracking-[0.08em] text-white transition hover:bg-eksis-ink md:w-auto">
+                                    {{ __('Tampilkan') }}
+                                </button>
                             </div>
                         </form>
                     @endif
@@ -66,12 +68,12 @@
                                 </p>
                             </div>
 
-                            <div class="flex flex-wrap gap-2">
-                                <a href="{{ route('pembina.nilai-akhir.export.pdf', ['ekskul_id' => $selectedEkskul->id, 'periode' => $periode]) }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50">
+                            <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                                <a href="{{ route('pembina.nilai-akhir.export.pdf', ['ekskul_id' => $selectedEkskul->id, 'periode' => $periode]) }}" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-eksis-input border border-[#276485]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#276485] transition hover:border-[#276485]/40 hover:bg-eksis-canvas sm:w-auto">
                                     {{ __('Export PDF') }}
                                 </a>
 
-                                <a href="{{ route('pembina.nilai-akhir.export.excel', ['ekskul_id' => $selectedEkskul->id, 'periode' => $periode]) }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50">
+                                <a href="{{ route('pembina.nilai-akhir.export.excel', ['ekskul_id' => $selectedEkskul->id, 'periode' => $periode]) }}" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-eksis-input border border-[#276485]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#276485] transition hover:border-[#276485]/40 hover:bg-eksis-canvas sm:w-auto">
                                     {{ __('Export Excel') }}
                                 </a>
                             </div>
@@ -134,7 +136,9 @@
                                     </table>
                                 </div>
 
-                                <x-primary-button>{{ __('Simpan Nilai') }}</x-primary-button>
+                                <button type="submit" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-eksis-input bg-eksis-navy px-4 py-3 text-xs font-bold uppercase tracking-[0.08em] text-white transition hover:bg-eksis-ink sm:w-auto">
+                                    {{ __('Simpan Nilai') }}
+                                </button>
                             </form>
                         @endif
                     </div>

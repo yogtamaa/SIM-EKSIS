@@ -57,11 +57,12 @@ class DatabaseSeeder extends Seeder
             'role' => 'siswa',
             'must_change_password' => false,
         ]);
+        // Seed Ekstrakurikuler
 
         Ekstrakurikuler::updateOrCreate(['nama' => 'Pramuka'], [
             'deskripsi' => 'Kegiatan kepramukaan dan pembinaan karakter.',
             'pembina_id' => $pembina->id,
-            'jadwal' => 'Jumat, 14:00',
+            'jadwal' => 'Rabu, 15:00',
             'lokasi' => 'Lapangan Utama',
             'kuota' => 40,
         ]);
@@ -69,9 +70,81 @@ class DatabaseSeeder extends Seeder
         Ekstrakurikuler::updateOrCreate(['nama' => 'Futsal'], [
             'deskripsi' => 'Latihan teknik dan kerja sama tim futsal.',
             'pembina_id' => $pembina->id,
-            'jadwal' => 'Rabu, 15:30',
-            'lokasi' => 'GOR Sekolah',
+            'jadwal' => 'Jumat, 15:30',
+            'lokasi' => 'Tribun Kanan',
             'kuota' => 25,
+        ]);
+
+        Ekstrakurikuler::updateOrCreate(['nama' => 'Volly'], [
+            'deskripsi' => 'Kegiatan olahraga bola voli untuk meningkatkan kemampuan teknik dan kerja sama tim.',
+            'pembina_id' => $pembina->id,
+            'jadwal' => 'Selasa, 15:30',
+            'lokasi' => 'Lapangan Utama',
+            'kuota' => 30,
+        ]);
+
+        Ekstrakurikuler::updateOrCreate(['nama' => 'PIK-R'], [
+            'deskripsi' => 'Kegiatan Pusat Informasi dan Konseling Remaja untuk meningkatkan pengetahuan dan keterampilan remaja.',
+            'pembina_id' => $pembina->id,
+            'jadwal' => 'Kamis, 15:00',
+            'lokasi' => 'Ruang Konseling',
+            'kuota' => 25,
+        ]);
+
+        Ekstrakurikuler::updateOrCreate(['nama' => 'Modern Dance'], [
+            'deskripsi' => 'Kegiatan seni tari modern untuk mengembangkan kreativitas, ekspresi, dan kemampuan gerak siswa.',
+            'pembina_id' => $pembina->id,
+            'jadwal' => 'Kamis, 15:30',
+            'lokasi' => 'Tribun Kanan',
+            'kuota' => 30,
+        ]);
+
+        Ekstrakurikuler::updateOrCreate(['nama' => 'Tari Tradisional'], [
+            'deskripsi' => 'Kegiatan seni tari tradisional untuk melestarikan budaya dan meningkatkan kreativitas siswa.',
+            'pembina_id' => $pembina->id,
+            'jadwal' => 'Selasa, 15:00',
+            'lokasi' => 'Tribun Kiri',
+            'kuota' => 30,
+        ]);
+
+        Ekstrakurikuler::updateOrCreate(['nama' => 'Silat'], [
+            'deskripsi' => 'Kegiatan bela diri pencak silat untuk melatih kedisiplinan, ketangkasan, dan mental siswa.',
+            'pembina_id' => $pembina->id,
+            'jadwal' => 'Selasa, 15:30',
+            'lokasi' => 'Tribun Kanan',
+            'kuota' => 25,
+        ]);
+
+        Ekstrakurikuler::updateOrCreate(['nama' => 'Teater'], [
+            'deskripsi' => 'Kegiatan seni peran dan teater untuk mengembangkan kreativitas, kepercayaan diri, dan kemampuan berkomunikasi.',
+            'pembina_id' => $pembina->id,
+            'jadwal' => 'Kamis, 15:00',
+            'lokasi' => 'Auditorium',
+            'kuota' => 25,
+        ]);
+
+        Ekstrakurikuler::updateOrCreate(['nama' => 'Ratoeh Jaroe'], [
+            'deskripsi' => 'Kegiatan seni tari Ratoeh Jaroe untuk melestarikan budaya Aceh serta meningkatkan kekompakan dan kreativitas.',
+            'pembina_id' => $pembina->id,
+            'jadwal' => 'Selasa, 15:30',
+            'lokasi' => 'Auditorium',
+            'kuota' => 35,
+        ]);
+
+        Ekstrakurikuler::updateOrCreate(['nama' => 'Rohis'], [
+            'deskripsi' => 'Kegiatan kerohanian Islam untuk meningkatkan pemahaman agama, akhlak, dan kegiatan keislaman siswa.',
+            'pembina_id' => $pembina->id,
+            'jadwal' => 'Senin, 13:00',
+            'lokasi' => 'Masjid Al Huda',
+            'kuota' => 40,
+        ]);
+
+        Ekstrakurikuler::updateOrCreate(['nama' => 'Rokris'], [
+            'deskripsi' => 'Kegiatan kerohanian Kristen untuk membangun iman, karakter, dan kebersamaan siswa.',
+            'pembina_id' => $pembina->id,
+            'jadwal' => 'Senin, 13:00',
+            'lokasi' => 'Ruang Kerohanian',
+            'kuota' => 30,
         ]);
     }
 }

@@ -1,10 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <div class="flex min-w-0 max-w-full flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <h2 class="min-w-0 break-words text-xl font-semibold leading-tight text-eksis-ink">
                 {{ __('Kegiatan Ekstrakurikuler') }}
             </h2>
-            <a href="{{ route('pembina.kegiatan.create') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-blue uppercase tracking-widest hover:bg-indigo-700">
+            <a href="{{ route('pembina.kegiatan.create') }}" class="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center rounded-eksis-input bg-eksis-teal px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.08em] text-eksis-navy shadow-[0_10px_20px_rgba(76,177,183,.18)] transition hover:bg-eksis-cyan md:w-auto">
                 {{ __('Buat Kegiatan') }}
             </a>
         </div>
@@ -44,7 +44,7 @@
                                             <td class="px-4 py-4 text-sm text-gray-700">{{ \Illuminate\Support\Carbon::parse($item->jam)->format('H:i') }}</td>
                                             <td class="px-4 py-4 text-center text-sm text-gray-700">{{ $item->absensi->count() }}</td>
                                             <td class="px-4 py-4 text-center">
-                                                <a href="{{ route('pembina.kegiatan.show', $item) }}" class="text-indigo-600 hover:text-indigo-900 text-sm font-semibold">
+                                                <a href="{{ route('pembina.kegiatan.show', $item) }}" class="text-sm font-semibold text-[#276485] hover:text-eksis-navy">
                                                     {{ __('Lihat Absensi') }}
                                                 </a>
                                             </td>
